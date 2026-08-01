@@ -1,3 +1,6 @@
+export const revalidate = 60;
+
+
 import { sanityClient } from '@/lib/sanity.client';
 import { practiceAreaBySlugQuery } from '@/lib/sanity.queries';
 import { PortableText } from '@portabletext/react';
