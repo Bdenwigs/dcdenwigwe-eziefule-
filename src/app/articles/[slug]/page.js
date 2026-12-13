@@ -7,6 +7,58 @@ import { PortableText } from '@portabletext/react';
 import { sanityClient, urlFor } from '@/lib/sanity.client';
 import { articleBySlugQuery } from '@/lib/sanity.queries';
 
+const SITE_URL = 'https://www.dcdenwigwe.com';
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  let article = null;
+  try {
+    article = await sanityClient.fetch(articleBySlugQuery, { slug });
+  } catch (error) {
+    console.error("Error fetching metadata for article:", error);
+  }
+
+  if (!article) {
+    return { title: 'Article Not Found | D.C. Denwigwe SAN & Associates' };
+  }
+
+  const title = `${article.title} | D.C. Denwigwe SAN & Associates`;
+  const description =
+    article.seoDescription ||
+    article.excerpt ||
+    `Legal analysis and insights on ${article.title} by D.C. Denwigwe SAN & Associates.`;
+  const imageUrl = article.coverImage
+    ? urlFor(article.coverImage).width(1200).height(630).url()
+    : undefined;
+  const publishedTime = article.publishedAt || article._createdAt;
+  const modifiedTime = article._updatedAt || publishedTime;
+
+  return {
+    title,
+    description,
+    ...(article.seoKeywords ? { keywords: article.seoKeywords } : {}),
+    alternates: {
+      canonical: `/articles/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `/articles/${slug}`,
+      type: 'article',
+      ...(publishedTime ? { publishedTime } : {}),
+      ...(modifiedTime ? { modifiedTime } : {}),
+      ...(article.author ? { authors: [article.author] } : {}),
+      ...(imageUrl ? { images: [{ url: imageUrl, alt: article.title }] } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      ...(imageUrl ? { images: [imageUrl] } : {}),
+    },
+  };
+}
+
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
   let article = null;
@@ -20,8 +72,48 @@ export default async function ArticlePage({ params }) {
     return notFound();
   }
 
+  const articleUrl = `${SITE_URL}/articles/${slug}`;
+  const jsonLdImage = article.coverImage
+    ? urlFor(article.coverImage).width(1200).height(630).url()
+    : `${SITE_URL}/images/logoeziefule.png`;
+
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description:
+      article.seoDescription ||
+      article.excerpt ||
+      `Legal analysis and insights on ${article.title} by D.C. Denwigwe SAN & Associates.`,
+    image: [jsonLdImage],
+    datePublished: article.publishedAt || article._createdAt,
+    dateModified: article._updatedAt || article.publishedAt || article._createdAt,
+    author: {
+      '@type': article.author ? 'Person' : 'Organization',
+      name: article.author || 'D.C. Denwigwe SAN & Associates',
+    },
+    publisher: {
+      '@type': 'LegalService',
+      name: 'D.C. Denwigwe SAN & Associates',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/images/logoeziefule.png`,
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+  };
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <header className="subpage-header articles">
         <div className="container p-0">
           <Link href="/articles" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary">&larr; Back to Articles</Link>
@@ -52,7 +144,7 @@ export default async function ArticlePage({ params }) {
                </div>
 
                <div className="mt-5 pt-5 border-top">
-                 <h4 className="h5 fw-bold mb-4">Share this article</h4>
+                 <h2 className="h5 fw-bold mb-4">Share this article</h2>
                  <div className="d-flex gap-3">
                     <button className="btn btn-sm btn-outline-secondary px-4 fw-bold">Twitter / X</button>
                     <button className="btn btn-sm btn-outline-secondary px-4 fw-bold">LinkedIn</button>

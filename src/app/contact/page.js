@@ -1,5 +1,21 @@
 import LocationMap from '@/components/LocationMap';
 
+export const metadata = {
+  title: "Contact Us in Owerri | D.C. Denwigwe SAN & Associates",
+  description:
+    "Contact D.C. Denwigwe SAN & Associates in Owerri, Imo State, Nigeria. Reach our chambers by phone, email, or message to schedule a legal consultation today.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Us in Owerri | D.C. Denwigwe SAN & Associates",
+    description:
+      "Contact D.C. Denwigwe SAN & Associates in Owerri, Imo State, Nigeria. Reach our chambers by phone, email, or message to schedule a legal consultation today.",
+    url: "/contact",
+    type: "website",
+  },
+};
+
 export default function ContactPage() {
   return (
     <main>

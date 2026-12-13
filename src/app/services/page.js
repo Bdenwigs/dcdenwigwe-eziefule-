@@ -5,6 +5,22 @@ import { sanityClient } from '@/lib/sanity.client';
 import { allPracticeAreasQuery } from '@/lib/sanity.queries';
 import Link from 'next/link';
 
+export const metadata = {
+  title: "Legal Services | D.C. Denwigwe SAN & Associates Nigeria",
+  description:
+    "Explore specialized legal services by D.C. Denwigwe SAN & Associates across litigation, corporate protection, strategic advisory, and regulatory compliance.",
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: "Legal Services | D.C. Denwigwe SAN & Associates Nigeria",
+    description:
+      "Explore specialized legal services by D.C. Denwigwe SAN & Associates across litigation, corporate protection, strategic advisory, and regulatory compliance.",
+    url: "/services",
+    type: "website",
+  },
+};
+
 export default async function ServicesPage() {
   let practiceAreas = [];
   try {
@@ -62,7 +78,7 @@ export default async function ServicesPage() {
                   <div key={i} className="col-sm-6">
                     <div className="p-4 bg-light rounded-4 text-center border-bottom border-4 border-golden shadow-sm transition-all hover-lift">
                       <i className={`fa-solid ${item.icon} fs-1 text-golden mb-3`}></i>
-                      <h5 className="fw-bold mb-0">{item.title}</h5>
+                      <h3 className="fw-bold mb-0">{item.title}</h3>
                     </div>
                   </div>
                 ))}
@@ -96,7 +112,7 @@ export default async function ServicesPage() {
                                <i className={`${area.icon || 'fa-solid fa-scale-balanced'} fs-3 text-golden`}></i>
                             </div>
                           </div>
-                          <h2 className="h3 mb-3 fw-bold text-dark transition-all group-hover-golden">{area.title}</h2>
+                          <h3 className="h3 mb-3 fw-bold text-dark transition-all group-hover-golden">{area.title}</h3>
                           <p className="text-muted fs-5 mb-4 line-clamp-2">
                             {getFirstSentence(area.description)}
                           </p>

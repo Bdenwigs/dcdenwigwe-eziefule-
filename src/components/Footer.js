@@ -53,7 +53,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="col-lg-3 col-md-6">
-            <h3 className="h6 text-uppercase fw-bold mb-4" style={{ letterSpacing: '2px', color: '#eee9b8ff' }}>Quick Navigation</h3>
+            <h2 className="h6 text-uppercase fw-bold mb-4" style={{ letterSpacing: '2px', color: '#eee9b8ff' }}>Quick Navigation</h2>
             <ul className="list-unstyled">
               <li className="mb-3"><Link href="/" className="text-white text-decoration-none hover-primary transition-all">Home</Link></li>
               <li className="mb-3"><Link href="/about" className="text-white text-decoration-none hover-primary transition-all">About Us</Link></li>
@@ -68,7 +68,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div className="col-lg-4 col-md-6">
-            <h3 className="h6 text-uppercase fw-bold mb-4" style={{ letterSpacing: '2px', color: '#eee9b8ff' }}>Contact Info</h3>
+            <h2 className="h6 text-uppercase fw-bold mb-4" style={{ letterSpacing: '2px', color: '#eee9b8ff' }}>Contact Info</h2>
             <div className="mb-4 text-white">
               <p className="mb-2" style={{ fontSize: '0.95rem' }}>
                 <strong>Office Address:</strong>

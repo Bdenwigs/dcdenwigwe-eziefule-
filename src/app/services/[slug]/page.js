@@ -1,6 +1,7 @@
 export const revalidate = 60;
 
 
+import { cache } from 'react';
 import { sanityClient } from '@/lib/sanity.client';
 import { practiceAreaBySlugQuery } from '@/lib/sanity.queries';
 import { PortableText } from '@portabletext/react';
@@ -9,28 +10,78 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+const SITE_URL = 'https://www.dcdenwigwe.com';
+const OG_IMAGE = '/images/service.avif';
+
+const getPracticeAreaBySlug = cache(async (slug) => {
+  try {
+    return await sanityClient.fetch(practiceAreaBySlugQuery, { slug });
+  } catch (error) {
+    console.error("Error fetching service details:", error);
+    return null;
+  }
+});
+
+const extractDescriptionExcerpt = (blocks) => {
+  if (!blocks || !Array.isArray(blocks)) return '';
+  const text = blocks
+    .filter((block) => block?._type === 'block' && Array.isArray(block.children))
+    .map((block) => block.children.map((child) => child.text || '').join(''))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text) return '';
+  return text.length > 157 ? `${text.slice(0, 157).trim()}...` : text;
+};
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  let area = null;
-  try {
-    area = await sanityClient.fetch(practiceAreaBySlugQuery, { slug });
-  } catch (error) {
-    console.error("Error fetching metadata for service:", error);
-  }
-  
-  if (!area) return { title: 'Service Not Found' };
+  const area = await getPracticeAreaBySlug(slug);
+
+  if (!area) return { title: 'Service Not Found | D.C. Denwigwe SAN & Associates' };
+
+  const title = area.seoTitle || `${area.title} | D.C. Denwigwe SAN & Associates`;
+  const description =
+    area.seoDescription ||
+    extractDescriptionExcerpt(area.description) ||
+    `Professional legal services in ${area.title} by D.C. Denwigwe SAN & Associates across Nigeria.`;
 
   return {
-    title: `${area.title} | D.C. Denwigwe SAN & Associates`,
-    description: `Professional legal services in ${area.title}.`,
+    title,
+    description,
     keywords: area.seoKeywords || `legal services, ${area.title}, Nigeria, law firm`,
+    alternates: {
+      canonical: `/services/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `/services/${slug}`,
+      type: 'website',
+      images: [
+        {
+          url: OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: area.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [OG_IMAGE],
+    },
   };
 }
 
 const portableTextComponents = {
   block: {
+    h1: ({ children }) => <h2 className="display-5 fw-bold mb-4 mt-5 text-dark border-bottom pb-3">{children}</h2>,
     h2: ({ children }) => <h2 className="display-5 fw-bold mb-4 mt-5 text-dark border-bottom pb-3">{children}</h2>,
     h3: ({ children }) => <h3 className="h2 fw-bold mb-3 mt-5 text-primary">{children}</h3>,
+    h4: ({ children }) => <h3 className="h4 fw-bold mb-3 mt-4 text-dark">{children}</h3>,
     blockquote: ({ children }) => (
       <div className="bg-light p-4 p-md-5 my-5 border-start border-5 border-golden rounded-end shadow-sm quote-block">
         <p className="fs-3 fst-italic mb-0 text-muted lh-base">{children}</p>
@@ -53,19 +104,95 @@ const portableTextComponents = {
 
 export default async function ServiceDetailPage({ params }) {
   const { slug } = await params;
-  let area = null;
-  try {
-    area = await sanityClient.fetch(practiceAreaBySlugQuery, { slug });
-  } catch (error) {
-    console.error("Error fetching service details:", error);
-  }
+  const area = await getPracticeAreaBySlug(slug);
 
   if (!area) {
     notFound();
   }
 
+  const pageUrl = `${SITE_URL}/services/${slug}`;
+  const serviceDescription =
+    area.seoDescription ||
+    extractDescriptionExcerpt(area.description) ||
+    `Professional legal services in ${area.title} by D.C. Denwigwe SAN & Associates across Nigeria.`;
+
+  const legalServiceJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LegalService',
+    name: `${area.title} | D.C. Denwigwe SAN & Associates`,
+    serviceType: area.title,
+    url: pageUrl,
+    description: serviceDescription,
+    image: `${SITE_URL}${OG_IMAGE}`,
+    areaServed: {
+      '@type': 'Country',
+      name: 'Nigeria',
+    },
+    provider: {
+      '@type': 'LegalService',
+      name: 'D.C. Denwigwe SAN & Associates',
+      alternateName: 'Eziefule Chambers',
+      url: SITE_URL,
+      telephone: '+2348033253970',
+      email: 'contact@dcdenwigwe.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'No. 34 Works Road, Beside Madona Model School, Along Bala Road',
+        addressLocality: 'Owerri',
+        addressRegion: 'Imo State',
+        addressCountry: 'NG',
+      },
+      founder: {
+        '@type': 'Person',
+        name: 'D.C. Denwigwe SAN',
+        jobTitle: 'Principal Partner',
+      },
+    },
+    ...(area.team && area.team.length > 0
+      ? {
+          employee: area.team.map((member) => ({
+            '@type': 'Person',
+            name: member.name,
+            ...(member.position ? { jobTitle: member.position } : {}),
+            ...(member.slug ? { url: `${SITE_URL}/team/${member.slug}` } : {}),
+          })),
+        }
+      : {}),
+  };
+
+  const faqs = (area.faqs || []).filter((faq) => faq?.question && faq?.answer);
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <main className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(legalServiceJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       {/* High-Impact Hero - Optimized for Wide Screens */}
       <header className="subpage-header services position-relative d-flex align-items-center overflow-hidden" style={{ minHeight: '75vh' }}>
         <div className="container position-relative z-index-2 pb-5" data-aos="fade-right">
@@ -90,7 +217,7 @@ export default async function ServiceDetailPage({ params }) {
         <div className="container" data-aos="fade-up">
           <div className="row g-5 g-xl-10 align-items-start">
             <div className="col-lg-7">
-              <h6 className="text-golden fw-bold text-uppercase mb-4 tracking-widest">Deep-Dive Analysis</h6>
+              <p className="text-golden fw-bold text-uppercase mb-4 tracking-widest">Deep-Dive Analysis</p>
               <h2 className="display-3 fw-bold mb-5">Professional Scope</h2>
               <div className="service-prose">
                 {area.description ? (
@@ -102,7 +229,7 @@ export default async function ServiceDetailPage({ params }) {
             </div>
             <div className="col-lg-5 sticky-lg-top" style={{ top: '120px' }}>
               <div className="bg-light p-4 p-xl-5 rounded-4 shadow-sm border-top border-5 border-golden">
-                <h4 className="display-6 fw-bold mb-4 text-dark">Strategic Edge</h4>
+                <h2 className="display-6 fw-bold mb-4 text-dark">Strategic Edge</h2>
                 <p className="text-muted fs-5 mb-5">Our firm provides a distinct advantage through our unique combination of heritage and innovation.</p>
                 <ul className="list-unstyled mb-0">
                   {[
@@ -115,7 +242,7 @@ export default async function ServiceDetailPage({ params }) {
                          <i className={`fa-solid ${item.icon} fs-4 text-golden`}></i>
                       </div>
                       <div>
-                        <h5 className="h5 fw-bold mb-2">{item.title}</h5>
+                        <h3 className="h5 fw-bold mb-2">{item.title}</h3>
                         <p className="fs-6 text-muted mb-0">{item.text}</p>
                       </div>
                     </li>
@@ -132,7 +259,7 @@ export default async function ServiceDetailPage({ params }) {
         <div className="container" data-aos="fade-up">
           <div className="row justify-content-center text-center mb-5">
             <div className="col-xl-8">
-              <h6 className="text-golden fw-bold text-uppercase mb-3 tracking-widest">Our Methodology</h6>
+              <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">Our Methodology</p>
               <h2 className="display-4 fw-bold">The Engagement Framework</h2>
               <div className="mx-auto mt-4 mb-4" style={{ width: '80px', height: '4px', backgroundColor: '#996515' }}></div>
               <p className="lead text-muted fs-4">A structured, transparent, and results-oriented approach to your legal challenges.</p>
@@ -149,7 +276,7 @@ export default async function ServiceDetailPage({ params }) {
               <div key={i} className="col-xl-3 col-md-6">
                 <div className="p-4 p-xl-5 bg-white rounded-4 shadow-sm h-100 transition-all hover-lift-lg border-bottom border-5 border-transparent hover-border-golden">
                   <span className="display-2 fw-bold text-light mb-4 d-block" style={{ color: '#e9ecef !important' }}>{item.step}</span>
-                  <h4 className="h4 fw-bold mb-3">{item.title}</h4>
+                  <h3 className="h4 fw-bold mb-3">{item.title}</h3>
                   <p className="fs-5 text-muted mb-0">{item.text}</p>
                 </div>
               </div>
@@ -164,7 +291,7 @@ export default async function ServiceDetailPage({ params }) {
           <div className="container" data-aos="fade-up">
             <div className=" align-items-center text-center mb-5 g-4">
               <div className="mb-4 mb-lg-0">
-                <h6 className="text-primary text-uppercase fw-bold mb-3 tracking-widest" style={{ color: '#996515 !important' }}>Our Specialists</h6>
+                <p className="text-primary text-uppercase fw-bold mb-3 tracking-widest" style={{ color: '#996515 !important' }}>Our Specialists</p>
                 <h2 className="display-4 fw-bold mb-0">Legal Professionals</h2>
               </div>
               <div className=" text-center">
@@ -202,6 +329,102 @@ export default async function ServiceDetailPage({ params }) {
                   </Link>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Section 4: Related Case Studies */}
+      {area.relatedCaseStudies && area.relatedCaseStudies.length > 0 && (
+        <section className="py-5 py-lg-10 bg-light">
+          <div className="container" data-aos="fade-up">
+            <div className="text-center mb-5">
+              <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">Proven Results</p>
+              <h2 className="display-4 fw-bold mb-0">Related Case Studies</h2>
+              <div className="mx-auto mt-4 mb-4" style={{ width: '80px', height: '4px', backgroundColor: '#996515' }}></div>
+              <p className="lead text-muted fs-4">Representative matters handled by our firm in {area.title}.</p>
+            </div>
+
+            <div className="row g-4 g-xl-5 justify-content-center">
+              {area.relatedCaseStudies.map((cs, index) => (
+                <div key={cs.slug || index} className="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay={(index % 3) * 100}>
+                  <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all bg-white rounded-4">
+                    <div className="position-relative" style={{ height: '240px' }}>
+                      {cs.image ? (
+                        <Image src={urlFor(cs.image).url()} alt={cs.title} fill className="object-cover" />
+                      ) : (
+                        <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white opacity-25">No Image</div>
+                      )}
+                      {cs.clientIndustry && (
+                        <div className="position-absolute bottom-0 start-0 m-3">
+                          <span className="badge bg-primary text-uppercase px-3 py-2">{cs.clientIndustry}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="card-body p-4 d-flex flex-column">
+                      <h3 className="h5 fw-bold mb-3">{cs.title}</h3>
+                      {cs.summary && (
+                        <p className="card-text text-muted small line-clamp-3 mb-4">{cs.summary}</p>
+                      )}
+                      <Link href={`/case-studies/${cs.slug}`} className="btn btn-sm btn-outline-primary fw-bold mt-auto align-self-start">
+                        View Case Study &rarr;
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Section 5: Frequently Asked Questions */}
+      {faqs.length > 0 && (
+        <section className="py-5 py-lg-10 bg-white">
+          <div className="container" data-aos="fade-up">
+            <div className="row justify-content-center text-center mb-5">
+              <div className="col-xl-8">
+                <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">Legal Guidance</p>
+                <h2 className="display-4 fw-bold">Frequently Asked Questions</h2>
+                <div className="mx-auto mt-4 mb-4" style={{ width: '80px', height: '4px', backgroundColor: '#996515' }}></div>
+              </div>
+            </div>
+
+            <div className="row justify-content-center">
+              <div className="col-lg-9">
+                <div className="accordion" id="practiceAreaFaqAccordion">
+                  {faqs.map((faq, index) => {
+                    const headingId = `faq-heading-${index}`;
+                    const collapseId = `faq-collapse-${index}`;
+                    return (
+                      <div key={index} className="accordion-item border-0 shadow-sm mb-3 rounded-4 overflow-hidden">
+                        <h3 className="accordion-header" id={headingId}>
+                          <button
+                            className={index === 0 ? 'accordion-button fw-bold fs-5 p-4' : 'accordion-button collapsed fw-bold fs-5 p-4'}
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target={`#${collapseId}`}
+                            aria-expanded={index === 0 ? 'true' : 'false'}
+                            aria-controls={collapseId}
+                          >
+                            {faq.question}
+                          </button>
+                        </h3>
+                        <div
+                          id={collapseId}
+                          className={index === 0 ? 'accordion-collapse collapse show' : 'accordion-collapse collapse'}
+                          aria-labelledby={headingId}
+                          data-bs-parent="#practiceAreaFaqAccordion"
+                        >
+                          <div className="accordion-body px-4 pb-4 pt-0 text-muted fs-5 lh-lg">
+                            {faq.answer}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </section>

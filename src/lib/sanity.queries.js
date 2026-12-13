@@ -47,7 +47,8 @@ export const allPracticeAreasQuery = `*[_type == "practiceArea"] | order(title a
   "slug": slug.current,
   icon,
   description,
-  seoKeywords
+  seoKeywords,
+  _updatedAt
 }`;
 
 // Fetch all Case Studies
@@ -73,5 +74,13 @@ export const practiceAreaBySlugQuery = `*[_type == "practiceArea" && slug.curren
     "position": role,
     photo,
     bio
+  },
+  "relatedCaseStudies": *[_type == "caseStudy" && references(^._id)] | order(publishDate desc) {
+    title,
+    "slug": slug.current,
+    summary,
+    image,
+    clientIndustry,
+    publishDate
   }
 }`;

@@ -106,7 +106,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
           <div className="row g-4">
             <div className="col-lg-4 py-4" data-aos="fade-right">
                 <p className='text-golden fs-5 fw-bold mb-3'> D.C. DENWIGWE & ASSOCIATES, EZIEFULE CHAMBERS</p>
-                <h1 className="mb-4">Your Premier Law Firm In Nigeria</h1>
+                <h2 className="mb-4">Your Premier Law Firm In Nigeria</h2>
                 <p className="text-muted mb-4">At D.C. Denwigwe  & Associates, Eziefule Chambers, the standard is excellence; we are relentless advocates for your success. As a top-tier law firm in Nigeria, our proven track record of dominating legal battles ensures that our clients receive deserving justice & outcomes.</p>
                 <Link href="/about" className="text-decoration-none">
                   <span className="fs-5 text-golden fw-bold">Discover Our Edge &rarr;</span>
@@ -126,7 +126,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
             <div className="col-lg-4 with py-4" data-aos="fade-left">
               <p>With a deep understanding of the Nigerian legal system and a commitment to excellence, our team of seasoned lawyers navigates complex legal challenges with a strategic and assertive approach.</p> 
               <p>We pride ourselves on our ability to deliver results, making us the go-to firm for high-stakes litigation, corporate law, and bespoke legal solutions.</p>
-              <h4>D.C. Denwigwe SAN</h4>
+              <h3>D.C. Denwigwe SAN</h3>
               <p>Principal Partner, D.C. DENWIGWE & ASSOCIATES</p>
               <Image src="/images/sign.png" alt="Signature" width={200} height={100} style={{ height: "auto", width: "30%", maxWidth: "400px" }} /> 
             </div>
@@ -140,11 +140,11 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
           <div className="row g-3">
             {[
               { title: "The Pillars Of Our Success", text: "Distinguished practitioners with years of experience and success, delivering trusted solutions across diverse industries.", link: "/team", caption: "Meet the Team →",},
-              { title: "Sectors", text: "From corporate and commercial enterprises to energy, finance, technology, and public services, our team delivers tailored solutions across industries.", icon: "fa-solid fa-industry" },
+              { title: "Sectors", text: "From corporate and commercial enterprises to energy, finance, technology, and public services, our team delivers tailored solutions across industries.", icon: "fa-solid fa-industry", cardLink: "/sectors" },
               { title: "Who We Are", text: "Established in the 1980s, the firm has been at the vanguard of Nigerian legal excellence, shaping law practice with a legacy of distinction, trust, and enduring influence.", icon: "fa-solid fa-users" },
               { title: "Proven Success", text: "Our reputation is built on a legacy of securing favorable outcomes. We are dedicated to winning what you deserve while abiding by the rules that govern the profession.", icon: "fa-solid fa-lightbulb" }
-            ].map((item, index) => (
-              <div key={index} className="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay={index * 100}>
+            ].map((item, index) => {
+              const cardContent = (
                 <div className={`card border-0 shadow-sm p-4 py-5 transition-all hover-lift my-lg-5 ${index === 0 ? "card-bg-image" : "card-bg"}`}>
                   <div className={`card-body p-0 ${index === 0 ? "text-white" : "text-start"}`}>
                     <i className={`${item.icon} card-icon mb-4`}></i>
@@ -157,8 +157,20 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                     )}
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+
+              return (
+                <div key={index} className="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay={index * 100}>
+                  {item.cardLink ? (
+                    <Link href={item.cardLink} className="text-decoration-none d-block">
+                      {cardContent}
+                    </Link>
+                  ) : (
+                    cardContent
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -175,14 +187,14 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                 <div className="image-gradient"></div>
                 <div className="overlay-text text-white px-2 pb-5">
                   <p className="fst-italic mb-2 fs-5">“It is not by our actions that we obtain our portion, but by grace that we are given a share”</p>
-                  <h5 className="fw-bold mb-0 fs-3">D.C. DENWIGWE SAN</h5>
+                  <h3 className="fw-bold mb-0 fs-3">D.C. DENWIGWE SAN</h3>
                   <p className="small text-secondary">Principal, D.C. DENWIGWE and Associates — Eziefule Chambers</p>
                 </div>
               </div>
             </div>
 
             <div className="col-lg-7 px-5 py-5 py-lg-0" data-aos="fade-left">
-              <h6 className="uncled-icon mb-3">OUR AREAS OF LEGAL DOMINANCE</h6>
+              <p className="uncled-icon mb-3">OUR AREAS OF LEGAL DOMINANCE</p>
               <h2 className="fs-1 mb-5">Legal Practice Areas</h2>
               <div className="row row-cols-1 row-cols-md-2 g-5">
                 {[
@@ -210,7 +222,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                     <div className="d-flex align-items-start">
                       <i className={`${item.icon} uncled-icon fs-3 me-3`}></i>
                       <div>
-                        <h5 className="fw-semibold mb-1">{item.title}</h5>
+                        <h3 className="fw-semibold mb-1">{item.title}</h3>
                         <p className=" text-secondary mb-0">{item.text}</p>
                       </div>
                     </div>
@@ -227,7 +239,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
         <section className="py-5 bg-light">
           <div className="container p-0">
             <div className="text-center mb-5" data-aos="fade-up">
-              <h6 className="text-golden mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Proven Results</h6>
+              <p className="text-golden mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Proven Results</p>
               <h2 className="display-4 fw-bold">Featured Case Studies</h2>
             </div>
             <div className="row g-5">
@@ -264,7 +276,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       <section className="py-5 bg-white overflow-hidden">
         <div className="container p-0">
           <div className="text-center mb-5" data-aos="fade-up">
-            <h6 className="uncled-icon mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Legal Education & Insights</h6>
+            <p className="uncled-icon mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Legal Education & Insights</p>
             <h2 className="display-4 fw-bold">Stories from Legal Frontiers</h2>
             <p className="text-muted lead mx-auto" style={{ maxWidth: '700px' }}>Deep dives into the Nigerian legal system, exploring high-stakes litigation, legal evolution, and the pursuit of justice.</p>
           </div>
@@ -297,7 +309,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                       </div>
                     </div>
                     <div className="p-4 bg-white text-dark">
-                      <h4 className="h5 fw-bold mb-2 line-clamp-2" style={{ fontFamily: 'Tahoma, sans-serif' }}>{video.title}</h4>
+                      <h3 className="h5 fw-bold mb-2 line-clamp-2" style={{ fontFamily: 'Tahoma, sans-serif' }}>{video.title}</h3>
                       <p className="text-muted small mb-0">Video Presentation • D.C. Denwigwe SAN</p>
                     </div>
                   </div>
@@ -323,7 +335,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
         <section className="py-5 bg-white">
           <div className="container p-0">
             <div className="text-center mb-5" data-aos="fade-up">
-              <h6 className="text-golden mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Legal Insights</h6>
+              <p className="text-golden mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Legal Insights</p>
               <h2 className="display-4 fw-bold">Latest Articles</h2>
               <p className="text-muted lead mx-auto" style={{ maxWidth: '700px' }}>Expert analysis and current updates on Nigerian legal developments.</p>
             </div>
@@ -361,7 +373,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       <section className="py-5 bg-light">
         <div className="container p-0">
           <div className="text-center mb-5" data-aos="fade-up">
-            <h6 className="uncled-icon mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Excellence in Advocacy</h6>
+            <p className="uncled-icon mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Excellence in Advocacy</p>
             <h2 className="display-4 fw-bold">Featured Team Players</h2>
             <p className="text-muted lead mx-auto" style={{ maxWidth: '700px' }}>Meet our seasoned legal professionals dedicated to precision, competence, and devotion.</p>
           </div>

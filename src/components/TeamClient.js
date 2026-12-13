@@ -54,8 +54,8 @@ const LeadershipCard = ({ lawyer, title }) => (
           </div>
           <div className="col-md-7 d-flex align-items-center">
             <div className="card-body p-2 p-xl-5">
-              <h6 className="text-primary text-uppercase fw-bold mb-2" style={{ letterSpacing: '2px', color: '#996515 !important' }}>{title}</h6>
-              <h2 className="h2 fw-bold mb-2">{lawyer?.name || 'To be assigned'}</h2>
+              <p className="text-primary text-uppercase fw-bold mb-2" style={{ letterSpacing: '2px', color: '#996515 !important' }}>{title}</p>
+              <h3 className="h2 fw-bold mb-2">{lawyer?.name || 'To be assigned'}</h3>
               <p className="text-muted small text-uppercase fw-semibold mb-4 pb-2 border-bottom">{lawyer?.position}</p>
               <div className="text-muted mb-0 leadership-bio line-clamp-3">
                 {lawyer?.bio ? (
@@ -131,7 +131,7 @@ export default function TeamClient({ initialLawyers }) {
       <section className="py-5 bg-light border-bottom">
         <div className="container p-0 py-lg-5">
           <div className="text-center mb-5" data-aos="fade-up">
-            <h6 className="text-primary text-uppercase fw-bold mb-3" style={{ letterSpacing: '3px', color: '#996515 !important' }}>Leadership & Authority</h6>
+            <p className="text-primary text-uppercase fw-bold mb-3" style={{ letterSpacing: '3px', color: '#996515 !important' }}>Leadership & Authority</p>
             <h2 className="display-4 fw-bold">Our Leadership</h2>
             <div className="mx-auto bg-primary mt-3" style={{ width: '80px', height: '4px', backgroundColor: '#996515' }}></div>
           </div>
@@ -191,7 +191,7 @@ export default function TeamClient({ initialLawyers }) {
                       )}
                     </div>
                     <div className="card-body p-4 text-center">
-                      <h2 className="h4 mb-1 text-primary fw-bold">{lawyer.name}</h2>
+                      <h3 className="h4 mb-1 text-primary fw-bold">{lawyer.name}</h3>
                       <p className="text-muted small text-uppercase fw-semibold mb-0">{lawyer.position}</p>
                     </div>
                   </div>

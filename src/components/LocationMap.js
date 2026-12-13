@@ -14,7 +14,7 @@ export default function LocationMap() {
     <section className="py-5 bg-white">
       <div className="container-fluid p-0">
         <div className="text-center mb-5" data-aos="fade-up">
-          <h6 className="fw-bold text-uppercase mb-2" style={{ letterSpacing: '2px', color: '#996515' }}>Visit Our Chambers</h6>
+          <p className="fw-bold text-uppercase mb-2" style={{ letterSpacing: '2px', color: '#996515' }}>Visit Our Chambers</p>
           <h2 className="display-5 fw-bold" style={{ fontFamily: 'Tahoma, sans-serif' }}>Our Location</h2>
           <div className="mx-auto mt-3" style={{ width: '60px', height: '3px', backgroundColor: '#996515' }}></div>
           <p className="mt-4 text-muted">{address}</p>

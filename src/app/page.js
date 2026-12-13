@@ -9,6 +9,22 @@ import {
 } from "@/lib/sanity.queries";
 import { fetchYouTubeVideos } from "@/lib/youtube";
 
+export const metadata = {
+  title: "D.C. DENWIGWE SAN & ASSOCIATES | Legal Excellence in Nigeria",
+  description:
+    "Professional Legal services by D.C. DENWIGWE SAN & ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "D.C. DENWIGWE SAN & ASSOCIATES | Legal Excellence in Nigeria",
+    description:
+      "Professional Legal services by D.C. DENWIGWE SAN & ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+    url: "/",
+    type: "website",
+  },
+};
+
 export default async function Home() {
   const backgroundImages = [
     "/images/hero1.jpg",

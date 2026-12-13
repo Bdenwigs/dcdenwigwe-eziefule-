@@ -16,7 +16,43 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://www.dcdenwigwe.com";
+
+const legalServiceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  name: "D.C. Denwigwe SAN & Associates",
+  alternateName: "Eziefule Chambers",
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/logoeziefule.png`,
+  image: `${SITE_URL}/images/logoeziefule.png`,
+  description:
+    "Professional Legal services by D.C. DENWIGWE SAN & ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+  telephone: "+2348033253970",
+  email: "contact@dcdenwigwe.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "No. 34 Works Road, Beside Madona Model School, Along Bala Road",
+    addressLocality: "Owerri",
+    addressRegion: "Imo State",
+    addressCountry: "NG",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "Nigeria",
+  },
+  founder: {
+    "@type": "Person",
+    name: "D.C. Denwigwe SAN",
+    jobTitle: "Principal Partner",
+  },
+  sameAs: [
+    "https://youtube.com/@d.c.denwigwesanassociates?si=ODqmBAQxGVd47sG4",
+  ],
+};
+
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "D.C. DENWIGWE SAN & ASSOCIATES | Legal Excellence in Nigeria",
   description: "Professional Legal services by D.C. DENWIGWE SAN & ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
   keywords: "D.C. DENWIGWE SAN & Associates, DENWIGWE, law firm Nigeria, criminal defense lawyer Nigeria, family law attorney Port Harcourt, corporate law firm Nigeria, best lawyers in Rivers State, NWIGWE SAN & Associates, Legal services Nigeria, Attorney Port Harcourt, Corporate lawyer Lagos, Litigation lawyer Abuja",
@@ -25,8 +61,8 @@ export const metadata = {
   publisher: "D.C. DENWIGWE SAN & ASSOCIATES",
   openGraph: {
     title: "D.C. DENWIGWE SAN & ASSOCIATES | Legal Excellence in Nigeria",
-    description: "Professional Legal services by D.C. DENWIGWE SAN & ASSOCIATES. Expert advocacy across Nigeria.",
-    url: 'https://dcdenwigwesan.com', // Replace with actual URL if known
+    description: "Professional Legal services by D.C. DENWIGWE SAN & ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+    url: SITE_URL,
     siteName: 'D.C. DENWIGWE SAN & ASSOCIATES',
     locale: 'en_US',
     type: 'website',
@@ -34,7 +70,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "D.C. DENWIGWE SAN & ASSOCIATES | Legal Excellence in Nigeria",
-    description: "Professional Legal services by D.C. DENWIGWE SAN & ASSOCIATES. Expert advocacy across Nigeria.",
+    description: "Professional Legal services by D.C. DENWIGWE SAN & ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
   },
   robots: {
     index: true,
@@ -53,7 +89,12 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous" 
           referrerPolicy="no-referrer"
         />
-        
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(legalServiceJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
       <body>
         <AOSInit />

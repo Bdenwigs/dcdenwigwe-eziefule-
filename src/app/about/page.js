@@ -1,8 +1,22 @@
-'use client'
-
 import Image from 'next/image';
 import Link from 'next/link';
 import LocationMap from '@/components/LocationMap';
+
+export const metadata = {
+  title: "About D.C. Denwigwe SAN & Associates | Nigerian Law Firm",
+  description:
+    "Learn about D.C. Denwigwe SAN & Associates, an Owerri-based Nigerian law firm committed to integrity, excellence, litigation, and trusted legal advocacy.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About D.C. Denwigwe SAN & Associates | Nigerian Law Firm",
+    description:
+      "Learn about D.C. Denwigwe SAN & Associates, an Owerri-based Nigerian law firm committed to integrity, excellence, litigation, and trusted legal advocacy.",
+    url: "/about",
+    type: "website",
+  },
+};
 
 export default function AboutPage() {
   const awards = [
@@ -98,7 +112,7 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <div className="col-lg-9">
-                  <h4 className="fw-bold text-uppercase mb-3" style={{ letterSpacing: '2px', color: '#ccb68e' }}>Principal Message</h4>
+                  <h3 className="fw-bold text-uppercase mb-3" style={{ letterSpacing: '2px', color: '#ccb68e' }}>Principal Message</h3>
                   <blockquote className="blockquote mb-4">
                     <p className="fs-4 fw-normal fst-italic lh-base">
                       At our firm, we believe that law is not just about resolving disputes. It involves protecting rights, fostering fairness, and building trust. We stand for excellence, loyalty, and service delivery that reflects the highest standards of the Nigerian legal profession.
@@ -119,7 +133,7 @@ export default function AboutPage() {
       <section className="py-5 bg-white">
         <div className="container p-0 py-lg-5" data-aos="fade-up">
           <div className="text-center mb-5">
-            <h6 className="fw-bold text-uppercase mb-2" style={{ letterSpacing: '2px', color: '#ccb68e' }}>Recognition</h6>
+            <p className="fw-bold text-uppercase mb-2" style={{ letterSpacing: '2px', color: '#ccb68e' }}>Recognition</p>
             <h2 className="display-5 fw-bold" style={{ fontFamily: 'Tahoma, sans-serif' }}>Awards & Recognition</h2>
             <div className="mx-auto mt-3" style={{ width: '60px', height: '3px', backgroundColor: '#ccb68e' }}></div>
           </div>
@@ -130,7 +144,7 @@ export default function AboutPage() {
                 <div className="p-4 h-100 transition-all hover-lift">
                   <div className="bg-light rounded-4 p-4 mb-4 shadow-sm border border-transparent h-100 award-card">
                     <i className={`fa-solid ${award.icon} display-4 mb-3`} style={{ color: '#ccb68e' }}></i>
-                    <h5 className="fw-bold mb-2">{award.title}</h5>
+                    <h3 className="fw-bold mb-2">{award.title}</h3>
                     <span className="badge bg-dark px-3 py-2 rounded-pill">{award.year}</span>
                   </div>
                 </div>
