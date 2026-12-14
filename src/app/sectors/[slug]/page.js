@@ -163,7 +163,7 @@ export default async function SectorDetailPage({ params }) {
               </p>
               <Link
                 href="/contact"
-                className="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg text-uppercase"
+                className="btn btn-primary btn-sm px-5 py-2 fw-bold rounded-pill shadow-sm text-uppercase"
               >
                 Schedule a Consultation
               </Link>
@@ -241,7 +241,7 @@ export default async function SectorDetailPage({ params }) {
 
           <div className="row g-4 justify-content-center">
             {sector.keyServices.map((service, index) => (
-              <div key={index} className="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={index * 50}>
+              <div key={index} className="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay={index * 50}>
                 <div className="card h-100 border-0 shadow-sm rounded-4 p-4 p-xl-5 transition-all hover-lift bg-white">
                   <div className="mb-4">
                     <div
@@ -336,7 +336,7 @@ export default async function SectorDetailPage({ params }) {
               <div key={idx} className="col-lg-4 col-md-6">
                 <Link href={item.href} className="text-decoration-none d-block h-100">
                   <div className="card h-100 border-0 shadow-sm rounded-4 p-4 transition-all hover-lift bg-white">
-                    <span className="badge bg-primary text-uppercase align-self-start mb-3 px-3 py-2">
+                    <span className="badge btn text-uppercase align-self-start mb-3 px-3 py-2">
                       {item.type}
                     </span>
                     <h3 className="h5 fw-bold text-dark mb-3">{item.label}</h3>
@@ -380,7 +380,7 @@ export default async function SectorDetailPage({ params }) {
               </p>
               <Link
                 href="/contact"
-                className="btn btn-primary btn-lg px-5 py-4 fw-bold rounded-pill shadow-lg text-uppercase tracking-widest"
+                className="btn btn-primary btn-md px-5 py-4 fw-bold rounded-pill shadow-lg text-uppercase tracking-widest"
               >
                 Schedule a Consultation
               </Link>
