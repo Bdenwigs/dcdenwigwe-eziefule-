@@ -6,16 +6,16 @@ import { allPracticeAreasQuery } from '@/lib/sanity.queries';
 import Link from 'next/link';
 
 export const metadata = {
-  title: "Legal Services | D.C. Denwigwe SAN & Associates Nigeria",
+  title: "Legal Services | D. C. Denwigwe SAN and Associates Nigeria",
   description:
-    "Explore specialized legal services by D.C. Denwigwe SAN & Associates across litigation, corporate protection, strategic advisory, and regulatory compliance.",
+    "Explore specialized legal services by D. C. Denwigwe SAN and Associates across litigation, corporate protection, strategic advisory, and regulatory compliance.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Legal Services | D.C. Denwigwe SAN & Associates Nigeria",
+    title: "Legal Services | D. C. Denwigwe SAN and Associates Nigeria",
     description:
-      "Explore specialized legal services by D.C. Denwigwe SAN & Associates across litigation, corporate protection, strategic advisory, and regulatory compliance.",
+      "Explore specialized legal services by D. C. Denwigwe SAN and Associates across litigation, corporate protection, strategic advisory, and regulatory compliance.",
     url: "/services",
     type: "website",
   },
@@ -61,7 +61,7 @@ export default async function ServicesPage() {
             <div className="col-lg-6">
               <h2 className="display-4 fw-bold mb-4" style={{ color: '#212529' }}>Authoritative Counsel for Every Sector</h2>
               <p className="lead text-muted fs-4 mb-4">
-                At D.C. Denwigwe SAN & Associates, we combine decades of experience with a forward-thinking approach to protect your interests.
+                At D. C. Denwigwe SAN and Associates, we combine decades of experience with a forward-thinking approach to protect your interests.
               </p>
               <p className="text-muted fs-5 lh-lg mb-0">
                 Our multi-disciplinary team is structured to provide high-stakes advocacy and strategic advisory services. We do not just solve legal problems; we provide the foundation for your long-term success and stability.

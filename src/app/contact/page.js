@@ -1,16 +1,16 @@
 import LocationMap from '@/components/LocationMap';
 
 export const metadata = {
-  title: "Contact Us in Owerri | D.C. Denwigwe SAN & Associates",
+  title: "Contact Us in Owerri | D. C. Denwigwe SAN and Associates",
   description:
-    "Contact D.C. Denwigwe SAN & Associates in Owerri, Imo State, Nigeria. Reach our chambers by phone, email, or message to schedule a legal consultation today.",
+    "Contact D. C. Denwigwe SAN and Associates in Owerri, Imo State, Nigeria. Reach our chambers by phone, email, or message to schedule a legal consultation today.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Us in Owerri | D.C. Denwigwe SAN & Associates",
+    title: "Contact Us in Owerri | D. C. Denwigwe SAN and Associates",
     description:
-      "Contact D.C. Denwigwe SAN & Associates in Owerri, Imo State, Nigeria. Reach our chambers by phone, email, or message to schedule a legal consultation today.",
+      "Contact D. C. Denwigwe SAN and Associates in Owerri, Imo State, Nigeria. Reach our chambers by phone, email, or message to schedule a legal consultation today.",
     url: "/contact",
     type: "website",
   },
@@ -22,7 +22,7 @@ export default function ContactPage() {
       <header className="subpage-header contact mb-5" data-aos="fade-down">
         <div className="container p-0 ">
           <h1 className='display-2 mb-4 text-shadow fw-bold'>Contact Us</h1>
-          <p className="lead fw-normal opacity-100 fs-4 mb-0" style={{ color: '#ccb68e' }}>Get in touch with D. C. Denwigwe and Associates today.</p>
+          <p className="lead fw-normal opacity-100 fs-4 mb-0" style={{ color: '#ccb68e' }}>Get in touch with D. C. Denwigwe SAN and Associates today.</p>
         </div>
       </header>
 
@@ -54,14 +54,14 @@ export default function ContactPage() {
             <div className="mb-5 pt-md-5 ">
               <h2 className="fs-2 fw-bold mb-4 text-black">General Inquiries</h2>
               <p className="mb-4 text-black fs-4 fw-bold">Email: <span className="fw-normal">contact@dcdenwigwe.com</span></p>
-              <p className="text-black fw-bold fs-4">Phone: <span className="fw-normal">+234 803 3253 970</span></p>
+              <p className="text-black fw-bold fs-4">Phone: <span className="fw-normal">+234 702 666 3957, +234 803 325 3970</span></p>
             </div>
             
             <div>
               <h2 className="fs-2 fw-bold mb-4 text-black">Office Location</h2>
               <address className="text-black lh-lg fs-4 fw-bold ">
-                No. 34 Works Road, Beside Madona Model School, Along Bala Road, Owerri, <br />
-                Imo State, Nigeria
+                No. 34 Works Road (Beside Madonna Model Schools, via Bala Junction), Owerri Municipal,<br />
+                Imo State, Nigeria.
               </address>
             </div>
           </div>

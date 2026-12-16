@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   const sector = getSectorBySlug(slug);
 
   if (!sector) {
-    return { title: 'Sector Not Found | D.C. Denwigwe SAN & Associates' };
+    return { title: 'Sector Not Found | D. C. Denwigwe SAN and Associates' };
   }
 
   return {
@@ -64,7 +64,7 @@ export default async function SectorDetailPage({ params }) {
   const legalServiceJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LegalService',
-    name: `${sector.title} | D.C. Denwigwe SAN & Associates`,
+    name: `${sector.title} | D. C. Denwigwe SAN and Associates`,
     serviceType: sector.title,
     url: pageUrl,
     description: sector.seoDescription,
@@ -75,15 +75,15 @@ export default async function SectorDetailPage({ params }) {
     },
     provider: {
       '@type': 'LegalService',
-      name: 'D.C. Denwigwe SAN & Associates',
+      name: 'D. C. Denwigwe SAN and Associates',
       alternateName: 'Eziefule Chambers',
       url: SITE_URL,
-      telephone: '+2348033253970',
+      telephone: ['+234 702 666 3957', '+234 803 325 3970'],
       email: 'contact@dcdenwigwe.com',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'No. 34 Works Road, Beside Madona Model School, Along Bala Road',
-        addressLocality: 'Owerri',
+        streetAddress: 'No. 34 Works Road (Beside Madonna Model Schools, via Bala Junction)',
+        addressLocality: 'Owerri Municipal',
         addressRegion: 'Imo State',
         addressCountry: 'NG',
       },

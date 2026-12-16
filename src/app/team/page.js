@@ -5,16 +5,16 @@ import { sanityClient } from "@/lib/sanity.client";
 import { allTeamMembersQuery } from "@/lib/sanity.queries";
 
 export const metadata = {
-  title: "Our Legal Team | D.C. Denwigwe SAN & Associates Nigeria",
+  title: "Our Legal Team | D. C. Denwigwe SAN and Associates Nigeria",
   description:
-    "Meet the experienced lawyers, partners, and legal advisors at D.C. Denwigwe SAN & Associates dedicated to trusted representation across Nigeria and beyond.",
+    "Meet the experienced lawyers, partners, and legal advisors at D. C. Denwigwe SAN and Associates dedicated to trusted representation across Nigeria and beyond.",
   alternates: {
     canonical: "/team",
   },
   openGraph: {
-    title: "Our Legal Team | D.C. Denwigwe SAN & Associates Nigeria",
+    title: "Our Legal Team | D. C. Denwigwe SAN and Associates Nigeria",
     description:
-      "Meet the experienced lawyers, partners, and legal advisors at D.C. Denwigwe SAN & Associates dedicated to trusted representation across Nigeria and beyond.",
+      "Meet the experienced lawyers, partners, and legal advisors at D. C. Denwigwe SAN and Associates dedicated to trusted representation across Nigeria and beyond.",
     url: "/team",
     type: "website",
   },

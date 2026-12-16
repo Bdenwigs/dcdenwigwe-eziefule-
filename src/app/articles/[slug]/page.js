@@ -19,14 +19,14 @@ export async function generateMetadata({ params }) {
   }
 
   if (!article) {
-    return { title: 'Article Not Found | D.C. Denwigwe SAN & Associates' };
+    return { title: 'Article Not Found | D. C. Denwigwe SAN and Associates' };
   }
 
-  const title = `${article.title} | D.C. Denwigwe SAN & Associates`;
+  const title = `${article.title} | D. C. Denwigwe SAN and Associates`;
   const description =
     article.seoDescription ||
     article.excerpt ||
-    `Legal analysis and insights on ${article.title} by D.C. Denwigwe SAN & Associates.`;
+    `Legal analysis and insights on ${article.title} by D. C. Denwigwe SAN and Associates.`;
   const imageUrl = article.coverImage
     ? urlFor(article.coverImage).width(1200).height(630).url()
     : undefined;
@@ -84,17 +84,17 @@ export default async function ArticlePage({ params }) {
     description:
       article.seoDescription ||
       article.excerpt ||
-      `Legal analysis and insights on ${article.title} by D.C. Denwigwe SAN & Associates.`,
+      `Legal analysis and insights on ${article.title} by D. C. Denwigwe SAN and Associates.`,
     image: [jsonLdImage],
     datePublished: article.publishedAt || article._createdAt,
     dateModified: article._updatedAt || article.publishedAt || article._createdAt,
     author: {
       '@type': article.author ? 'Person' : 'Organization',
-      name: article.author || 'D.C. Denwigwe SAN & Associates',
+      name: article.author || 'D. C. Denwigwe SAN and Associates',
     },
     publisher: {
       '@type': 'LegalService',
-      name: 'D.C. Denwigwe SAN & Associates',
+      name: 'D. C. Denwigwe SAN and Associates',
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/images/logoeziefule.png`,
@@ -136,7 +136,7 @@ export default async function ArticlePage({ params }) {
 
             <div className="bg-white p-5 rounded shadow-sm border">
                <div className="mb-4 pb-4 border-bottom d-flex justify-content-between align-items-center">
-                 <p className="mb-0 text-muted">Written by: <strong className="text-dark">{article.author || 'SAN & Associates'}</strong></p>
+                 <p className="mb-0 text-muted">Written by: <strong className="text-dark">{article.author || 'D. C. Denwigwe SAN and Associates'}</strong></p>
                </div>
 
                <div className="content-readable text-muted fs-5 lh-lg">

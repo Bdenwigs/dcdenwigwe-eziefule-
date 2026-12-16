@@ -66,7 +66,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
         <div className="position-absolute top-50 translate-middle-y w-100" style={{ zIndex: 10 }}>
           <div className="container p-0">
             <div className="col-lg-8 text-white" data-aos="fade-right">
-              <h1 className="display-2 mb-4 text-shadow">D.C. DENWIGWE AND ASSOCIATES</h1>
+              <h1 className="display-2 mb-4 text-shadow">D. C. DENWIGWE SAN AND ASSOCIATES</h1>
               <p className="lead fs-3 mb-5 text-shadow">Delivering Trusted Legal Solutions in Nigeria and Beyond</p>
               <div className="d-flex gap-3">
                 <Link href="/services" className="btn btn-sm px-md-5 py-3 fw-bold text-uppercase">SCHEDULE A CONSULTATION</Link>
@@ -105,9 +105,9 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
         <div className="container p-0">
           <div className="row g-4">
             <div className="col-lg-4 py-4" data-aos="fade-right">
-                <p className='text-golden fs-5 fw-bold mb-3'> D.C. DENWIGWE & ASSOCIATES, EZIEFULE CHAMBERS</p>
+                <p className='text-golden fs-5 fw-bold mb-3'>D. C. DENWIGWE SAN AND ASSOCIATES, EZIEFULE CHAMBERS</p>
                 <h2 className="mb-4">Your Premier Law Firm In Nigeria</h2>
-                <p className="text-muted mb-4">At D.C. Denwigwe  & Associates, Eziefule Chambers, the standard is excellence; we are relentless advocates for your success. As a top-tier law firm in Nigeria, our proven track record of dominating legal battles ensures that our clients receive deserving justice & outcomes.</p>
+                <p className="text-muted mb-4">At D. C. Denwigwe SAN and Associates, Eziefule Chambers, the standard is excellence; we are relentless advocates for your success. As a top-tier law firm in Nigeria, our proven track record of dominating legal battles ensures that our clients receive deserving justice & outcomes.</p>
                 <Link href="/about" className="text-decoration-none">
                   <span className="fs-5 text-golden fw-bold">Discover Our Edge &rarr;</span>
                 </Link>
@@ -127,7 +127,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
               <p>With a deep understanding of the Nigerian legal system and a commitment to excellence, our team of seasoned lawyers navigates complex legal challenges with a strategic and assertive approach.</p> 
               <p>We pride ourselves on our ability to deliver results, making us the go-to firm for high-stakes litigation, corporate law, and bespoke legal solutions.</p>
               <h3>D.C. Denwigwe SAN</h3>
-              <p>Principal Partner, D.C. DENWIGWE & ASSOCIATES</p>
+              <p>Principal Partner, D. C. DENWIGWE SAN AND ASSOCIATES</p>
               <Image src="/images/sign.png" alt="Signature" width={200} height={100} style={{ height: "auto", width: "30%", maxWidth: "400px" }} /> 
             </div>
           </div>
@@ -188,7 +188,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                 <div className="overlay-text text-white px-2 pb-5">
                   <p className="fst-italic mb-2 fs-5">“It is not by our actions that we obtain our portion, but by grace that we are given a share”</p>
                   <h3 className="fw-bold mb-0 fs-3">D.C. DENWIGWE SAN</h3>
-                  <p className="small text-secondary">Principal, D.C. DENWIGWE and Associates — Eziefule Chambers</p>
+                  <p className="small text-secondary">Principal, D. C. Denwigwe SAN and Associates — Eziefule Chambers</p>
                 </div>
               </div>
             </div>
@@ -427,7 +427,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
           backgroundSize: '20px 20px'
         }}></div>
         <div className="container position-relative z-index-1 py-4">
-          <h2 className="display-5 fw-bold mb-4" data-aos="fade-up">Legal Guidiance When it Matters Most</h2>
+          <h2 className="display-5 fw-bold mb-4" data-aos="fade-up">Legal Guidance When it Matters Most</h2>
           <div data-aos="fade-up" data-aos-delay="200">
             <Link href="/contact" className="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg text-uppercase hover-scale transition-all">
               Get Started Now

@@ -3,16 +3,16 @@ import Link from 'next/link';
 import LocationMap from '@/components/LocationMap';
 
 export const metadata = {
-  title: "About D.C. Denwigwe SAN & Associates | Nigerian Law Firm",
+  title: "About D. C. Denwigwe SAN and Associates | Nigerian Law Firm",
   description:
-    "Learn about D.C. Denwigwe SAN & Associates, an Owerri-based Nigerian law firm committed to integrity, excellence, litigation, and trusted legal advocacy.",
+    "Learn about D. C. Denwigwe SAN and Associates, an Owerri-based Nigerian law firm committed to integrity, excellence, litigation, and trusted legal advocacy.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About D.C. Denwigwe SAN & Associates | Nigerian Law Firm",
+    title: "About D. C. Denwigwe SAN and Associates | Nigerian Law Firm",
     description:
-      "Learn about D.C. Denwigwe SAN & Associates, an Owerri-based Nigerian law firm committed to integrity, excellence, litigation, and trusted legal advocacy.",
+      "Learn about D. C. Denwigwe SAN and Associates, an Owerri-based Nigerian law firm committed to integrity, excellence, litigation, and trusted legal advocacy.",
     url: "/about",
     type: "website",
   },
@@ -48,7 +48,7 @@ export default function AboutPage() {
             <div className="">
               <h2 className="fw-bold mb-4" style={{ fontFamily: 'Tahoma, sans-serif' }}>Dedicated, Devoted, & Loyal Service Delivery</h2>
               <p className="lead text-muted fs-5 lh-lg">
-                With head quaters in Imo State Nigeria, D.C. Denwigwe SAN & Associates has grown into a trusted name in Nigerian legal practice, serving individuals, businesses, and communities with unwavering dedication. 
+                With headquarters in Imo State, Nigeria, D. C. Denwigwe SAN and Associates has grown into a trusted name in Nigerian legal practice, serving individuals, businesses, and communities with unwavering dedication. 
               </p>
               <p className="lead text-muted fs-5 lh-lg">
                 With a foundation built on precision and excellence, we navigate the complexities of the Nigerian legal landscape to deliver results that matter.

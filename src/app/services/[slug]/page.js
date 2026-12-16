@@ -38,13 +38,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const area = await getPracticeAreaBySlug(slug);
 
-  if (!area) return { title: 'Service Not Found | D.C. Denwigwe SAN & Associates' };
+  if (!area) return { title: 'Service Not Found | D. C. Denwigwe SAN and Associates' };
 
-  const title = area.seoTitle || `${area.title} | D.C. Denwigwe SAN & Associates`;
+  const title = area.seoTitle || `${area.title} | D. C. Denwigwe SAN and Associates`;
   const description =
     area.seoDescription ||
     extractDescriptionExcerpt(area.description) ||
-    `Professional legal services in ${area.title} by D.C. Denwigwe SAN & Associates across Nigeria.`;
+    `Professional legal services in ${area.title} by D. C. Denwigwe SAN and Associates across Nigeria.`;
 
   return {
     title,
@@ -114,12 +114,12 @@ export default async function ServiceDetailPage({ params }) {
   const serviceDescription =
     area.seoDescription ||
     extractDescriptionExcerpt(area.description) ||
-    `Professional legal services in ${area.title} by D.C. Denwigwe SAN & Associates across Nigeria.`;
+    `Professional legal services in ${area.title} by D. C. Denwigwe SAN and Associates across Nigeria.`;
 
   const legalServiceJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LegalService',
-    name: `${area.title} | D.C. Denwigwe SAN & Associates`,
+    name: `${area.title} | D. C. Denwigwe SAN and Associates`,
     serviceType: area.title,
     url: pageUrl,
     description: serviceDescription,
@@ -130,15 +130,15 @@ export default async function ServiceDetailPage({ params }) {
     },
     provider: {
       '@type': 'LegalService',
-      name: 'D.C. Denwigwe SAN & Associates',
+      name: 'D. C. Denwigwe SAN and Associates',
       alternateName: 'Eziefule Chambers',
       url: SITE_URL,
-      telephone: '+2348033253970',
+      telephone: ['+234 702 666 3957', '+234 803 325 3970'],
       email: 'contact@dcdenwigwe.com',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'No. 34 Works Road, Beside Madona Model School, Along Bala Road',
-        addressLocality: 'Owerri',
+        streetAddress: 'No. 34 Works Road (Beside Madonna Model Schools, via Bala Junction)',
+        addressLocality: 'Owerri Municipal',
         addressRegion: 'Imo State',
         addressCountry: 'NG',
       },

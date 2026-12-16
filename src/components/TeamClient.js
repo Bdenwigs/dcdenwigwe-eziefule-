@@ -123,7 +123,7 @@ export default function TeamClient({ initialLawyers }) {
       <header className="subpage-header team" data-aos="fade-down">
         <div className="container p-0">
           <h1 className="fw-bold display-2 mb-4 text-shadow">Our Team</h1>
-          <p className="lead opacity-75 fs-4">Meet the Expert Lawyers Behind D. C. Denwigwe and Associates.</p>
+          <p className="lead opacity-75 fs-4">Meet the Expert Lawyers Behind D. C. Denwigwe SAN and Associates.</p>
         </div>
       </header>
 

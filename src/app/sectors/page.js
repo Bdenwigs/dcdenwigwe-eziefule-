@@ -2,16 +2,16 @@ import Link from 'next/link';
 import { sectors } from '@/data/sectors';
 
 export const metadata = {
-  title: "Sectors We Serve | D.C. Denwigwe SAN & Associates Nigeria",
+  title: "Sectors We Serve | D. C. Denwigwe SAN and Associates Nigeria",
   description:
-    "Discover the industries and practice sectors served by D.C. Denwigwe SAN & Associates across corporate, banking, energy, litigation, and real estate law.",
+    "Discover the industries and practice sectors served by D. C. Denwigwe SAN and Associates across corporate, banking, energy, litigation, and real estate law.",
   alternates: {
     canonical: "/sectors",
   },
   openGraph: {
-    title: "Sectors We Serve | D.C. Denwigwe SAN & Associates Nigeria",
+    title: "Sectors We Serve | D. C. Denwigwe SAN and Associates Nigeria",
     description:
-      "Discover the industries and practice sectors served by D.C. Denwigwe SAN & Associates across corporate, banking, energy, litigation, and real estate law.",
+      "Discover the industries and practice sectors served by D. C. Denwigwe SAN and Associates across corporate, banking, energy, litigation, and real estate law.",
     url: "/sectors",
     type: "website",
   },
@@ -38,7 +38,7 @@ export default function SectorsPage() {
           <div className="row">
               <h2 className="display-5 fw-bold mb-4" style={{ fontFamily: 'Tahoma, sans-serif' }}>Our Practice Areas</h2>
               <p className="lead text-muted fs-5 lh-lg">
-                D.C. Denwigwe SAN & Associates offers authoritative, client-focused legal representation across a wide spectrum of legal sectors. Our multi-disciplinary approach ensures that our clients receive specialized expertise tailored to their unique legal needs.
+                D. C. Denwigwe SAN and Associates offers authoritative, client-focused legal representation across a wide spectrum of legal sectors. Our multi-disciplinary approach ensures that our clients receive specialized expertise tailored to their unique legal needs.
               </p>
               <div className="ms-3 mt-2" style={{ width: '80px', height: '4px', backgroundColor: '#996515' }}></div>
           </div>

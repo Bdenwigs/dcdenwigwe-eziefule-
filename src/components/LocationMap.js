@@ -1,7 +1,7 @@
 'use client'
 
 export default function LocationMap() {
-  const address = "No. 34 Works Road, Owerri, Imo State, Nigeria";
+  const address = "No. 34 Works Road (Beside Madonna Model Schools, via Bala Junction), Owerri Municipal, Imo State, Nigeria.";
   const mapUrl = `https://www.google.com/maps/embed/v1/place?key=AIzaSyA_...&q=${encodeURIComponent(address)}`;
   
   // Since I don't have a Google Maps API Key here, I'll use the standard iframe embed approach which doesn't strictly require a key for basic places if formatted correctly, 
@@ -29,7 +29,7 @@ export default function LocationMap() {
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="D.C. Denwigwe SAN & Associates Location"
+            title="D. C. Denwigwe SAN and Associates Location"
           ></iframe>
         </div>
       </div>

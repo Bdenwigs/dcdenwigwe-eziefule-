@@ -27,13 +27,13 @@ export async function generateMetadata({ params }) {
   }
 
   if (!lawyer) {
-    return { title: 'Team Member Not Found | D.C. Denwigwe SAN & Associates' };
+    return { title: 'Team Member Not Found | D. C. Denwigwe SAN and Associates' };
   }
 
-  const title = `${lawyer.name} | D.C. Denwigwe SAN & Associates`;
+  const title = `${lawyer.name} | D. C. Denwigwe SAN and Associates`;
   const description =
     extractBioExcerpt(lawyer.bio) ||
-    `${lawyer.name}${lawyer.position ? `, ${lawyer.position}` : ''} at D.C. Denwigwe SAN & Associates, providing trusted legal advocacy in Nigeria.`;
+    `${lawyer.name}${lawyer.position ? `, ${lawyer.position}` : ''} at D. C. Denwigwe SAN and Associates, providing trusted legal advocacy in Nigeria.`;
   const imageUrl = lawyer.photo
     ? urlFor(lawyer.photo).width(1200).height(630).url()
     : undefined;

@@ -20,13 +20,13 @@ export async function generateMetadata({ params }) {
   }
 
   if (!cs) {
-    return { title: 'Case Study Not Found | D.C. Denwigwe SAN & Associates' };
+    return { title: 'Case Study Not Found | D. C. Denwigwe SAN and Associates' };
   }
 
-  const title = `${cs.title} | D.C. Denwigwe SAN & Associates`;
+  const title = `${cs.title} | D. C. Denwigwe SAN and Associates`;
   const description =
     cs.summary ||
-    `Legal case study and client outcome in ${cs.practiceArea || cs.clientIndustry || 'Nigerian law'} by D.C. Denwigwe SAN & Associates.`;
+    `Legal case study and client outcome in ${cs.practiceArea || cs.clientIndustry || 'Nigerian law'} by D. C. Denwigwe SAN and Associates.`;
   const imageUrl = cs.image
     ? urlFor(cs.image).width(1200).height(630).url()
     : undefined;
@@ -81,7 +81,7 @@ export default async function CaseStudyPage({ params }) {
     headline: cs.title,
     description:
       cs.summary ||
-      `Legal case study and client outcome by D.C. Denwigwe SAN & Associates.`,
+      `Legal case study and client outcome by D. C. Denwigwe SAN and Associates.`,
     image: [jsonLdImage],
     datePublished: cs.publishDate || cs._createdAt,
     dateModified: cs._updatedAt || cs.publishDate || cs._createdAt,
@@ -90,11 +90,11 @@ export default async function CaseStudyPage({ params }) {
       : {}),
     author: {
       '@type': 'Organization',
-      name: 'D.C. Denwigwe SAN & Associates',
+      name: 'D. C. Denwigwe SAN and Associates',
     },
     publisher: {
       '@type': 'LegalService',
-      name: 'D.C. Denwigwe SAN & Associates',
+      name: 'D. C. Denwigwe SAN and Associates',
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/images/logoeziefule.png`,

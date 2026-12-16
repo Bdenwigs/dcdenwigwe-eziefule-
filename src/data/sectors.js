@@ -7,7 +7,7 @@ export const sectors = [
       "Our firm delivers aggressive courtroom advocacy and strategic alternative dispute resolution. We handle complex civil and commercial disputes with a focus on achieving favorable outcomes for our clients.",
     seoTitle: "Litigation & Dispute Resolution Lawyers | D.C. Denwigwe SAN",
     seoDescription:
-      "Authoritative civil, commercial, and appellate litigation plus ADR in Owerri and across Nigeria by Chief D.C. Denwigwe SAN & Associates (Eziefule Chambers).",
+      "Authoritative civil, commercial, and appellate litigation plus ADR in Owerri and across Nigeria by Chief D. C. Denwigwe SAN and Associates (Eziefule Chambers).",
     keywords:
       "litigation lawyers Nigeria, dispute resolution Owerri, Senior Advocate of Nigeria, commercial litigation Nigeria, arbitration ADR Nigeria, Supreme Court appeals",
     h1: "Litigation & Dispute Resolution Lawyers in Nigeria",
@@ -60,7 +60,7 @@ export const sectors = [
     ],
     faqs: [
       {
-        question: "Which courts does D.C. Denwigwe SAN & Associates appear before in Nigeria?",
+        question: "Which courts does D. C. Denwigwe SAN and Associates appear before in Nigeria?",
         answer: "Our counsel regularly appear before State and Federal High Courts, the National Industrial Court of Nigeria, Election Petition Tribunals, all divisions of the Court of Appeal, and the Supreme Court of Nigeria."
       },
       {
@@ -90,7 +90,7 @@ export const sectors = [
       "We provide comprehensive legal support for businesses, including company formation, regulatory compliance, mergers and acquisitions, and contract negotiations across various industries in Nigeria.",
     seoTitle: "Corporate & Commercial Lawyers | D.C. Denwigwe SAN Nigeria",
     seoDescription:
-      "Corporate structuring, CAMA 2020 compliance, M&A, joint ventures, and commercial contract advisory in Owerri and across Nigeria by D.C. Denwigwe SAN & Associates.",
+      "Corporate structuring, CAMA 2020 compliance, M&A, joint ventures, and commercial contract advisory in Owerri and across Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "corporate law firm Nigeria, commercial lawyers Owerri, CAMA 2020 compliance, mergers and acquisitions Nigeria, business registration CAC Nigeria",
     h1: "Corporate & Commercial Law Advisory in Nigeria",
@@ -169,7 +169,7 @@ export const sectors = [
       "Advising financial institutions and corporate borrowers on credit facilities, security documentation, and regulatory compliance with Central Bank of Nigeria policies and other financial regulations.",
     seoTitle: "Banking & Finance Lawyers Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "Expert counsel on CBN regulations, syndicated lending, security perfection, and banking litigation in Nigeria by D.C. Denwigwe SAN & Associates.",
+      "Expert counsel on CBN regulations, syndicated lending, security perfection, and banking litigation in Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "banking and finance lawyers Nigeria, CBN compliance lawyer, loan security perfection Nigeria, debt recovery Owerri, banking litigation Nigeria",
     h1: "Banking & Finance Legal Practice in Nigeria",
@@ -251,7 +251,7 @@ export const sectors = [
       "Rigorous title investigation, perfection of land instruments, joint venture structuring, and decisive property litigation.",
     overview: [
       "Land and real estate transactions in Nigeria require meticulous compliance with the Land Use Act, State land registries, town planning regulations, and customary land tenure principles. Whether acquiring commercial property in Owerri, Abuja, or Lagos, or structuring multi-unit real estate developments, unverified titles carry severe financial risk.",
-      "D.C. Denwigwe SAN & Associates conducts thorough root-of-title searches at State Land Registries and Surveyor-General offices, drafts watertight Deeds of Assignment and Power of Attorney instruments, processes Governor's Consent, and aggressively defends clients in land ownership and tenancy disputes."
+      "D. C. Denwigwe SAN and Associates conducts thorough root-of-title searches at State Land Registries and Surveyor-General offices, drafts watertight Deeds of Assignment and Power of Attorney instruments, processes Governor's Consent, and aggressively defends clients in land ownership and tenancy disputes."
     ],
     keyServices: [
       {
@@ -389,9 +389,9 @@ export const sectors = [
     icon: "fa-file-invoice-dollar",
     description:
       "Providing strategic tax advisory services to help clients navigate the Nigerian tax system, ensuring compliance while optimizing tax efficiency for individuals and corporate entities.",
-    seoTitle: "Taxation Lawyers in Nigeria | D.C. Denwigwe SAN & Associates",
+    seoTitle: "Taxation Lawyers in Nigeria | D. C. Denwigwe SAN and Associates",
     seoDescription:
-      "Nigerian corporate tax advisory, FIRS audit defence, Tax Appeal Tribunal representation, and transactional tax planning by D.C. Denwigwe SAN & Associates.",
+      "Nigerian corporate tax advisory, FIRS audit defence, Tax Appeal Tribunal representation, and transactional tax planning by D. C. Denwigwe SAN and Associates.",
     keywords:
       "tax lawyers Nigeria, FIRS dispute lawyer, Tax Appeal Tribunal Nigeria, corporate tax planning Owerri, Nigerian tax compliance",
     h1: "Taxation & Revenue Law Advisory in Nigeria",
@@ -465,7 +465,7 @@ export const sectors = [
       "Counseling employers and employees on workplace disputes, employment contracts, trade union relations, and compliance with the Labour Act and other relevant industrial laws.",
     seoTitle: "Employment & Labour Lawyers Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "National Industrial Court representation, employment contracts, constructive dismissal, and HR compliance in Nigeria by D.C. Denwigwe SAN & Associates.",
+      "National Industrial Court representation, employment contracts, constructive dismissal, and HR compliance in Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "employment lawyer Nigeria, labour law Owerri, National Industrial Court Nigeria, wrongful termination lawyer, constructive dismissal Nigeria",
     h1: "Employment & Labour Law Practice in Nigeria",
@@ -473,7 +473,7 @@ export const sectors = [
       "Strategic workplace advisory and authoritative advocacy before the National Industrial Court of Nigeria for employers, executives, and institutions.",
     overview: [
       "Nigerian employment law distinguishes sharply between master-servant contracts, statutory employment in public institutions, and collective industrial relations—each carrying distinct remedies and procedural requirements before the National Industrial Court of Nigeria (NICN). Missteps in disciplinary proceedings, redundancy, or executive exits routinely expose organizations to substantial damages.",
-      "D.C. Denwigwe SAN & Associates brings proven NICN and appellate experience—including landmark advocacy on public service statutory tenure and constructive dismissal—to advise employers on compliant HR governance and represent parties in high-stakes workplace litigation."
+      "D. C. Denwigwe SAN and Associates brings proven NICN and appellate experience—including landmark advocacy on public service statutory tenure and constructive dismissal—to advise employers on compliant HR governance and represent parties in high-stakes workplace litigation."
     ],
     keyServices: [
       {
@@ -539,7 +539,7 @@ export const sectors = [
       "Protecting innovation and creativity through trademark registration, patent protection, and copyright enforcement. We help clients safeguard their valuable intangible assets.",
     seoTitle: "Intellectual Property Lawyers Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "Trademark, patent, industrial design, copyright registration (NCC), and IP infringement litigation in Nigeria by D.C. Denwigwe SAN & Associates.",
+      "Trademark, patent, industrial design, copyright registration (NCC), and IP infringement litigation in Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "intellectual property lawyers Nigeria, trademark registration Nigeria, copyright enforcement NCC, patent lawyer Owerri, passing off litigation",
     h1: "Intellectual Property Protection & Enforcement in Nigeria",
@@ -687,7 +687,7 @@ export const sectors = [
       "Challenging administrative actions and defending fundamental rights. We provide expert counsel on governance structures and disputes involving government agencies.",
     seoTitle: "Constitutional & Election Lawyers Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "Constitutional litigation, judicial review of administrative action, and election petitions across Nigeria by Chief D.C. Denwigwe SAN & Associates.",
+      "Constitutional litigation, judicial review of administrative action, and election petitions across Nigeria by Chief D. C. Denwigwe SAN and Associates.",
     keywords:
       "constitutional lawyer Nigeria, administrative law Owerri, judicial review Nigeria, election petition SAN Nigeria, public law chambers",
     h1: "Constitutional & Administrative Law Practice in Nigeria",
@@ -761,7 +761,7 @@ export const sectors = [
       "Providing robust legal representation for individuals facing criminal charges. We are committed to safeguarding fundamental rights and ensuring a fair trial within the justice system.",
     seoTitle: "Criminal Defense Lawyers Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "Strategic criminal defence, bail applications, EFCC/financial crime defence, and appellate advocacy in Owerri and Nigeria by D.C. Denwigwe SAN & Associates.",
+      "Strategic criminal defence, bail applications, EFCC/financial crime defence, and appellate advocacy in Owerri and Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "criminal defense lawyer Nigeria, criminal lawyer Owerri, EFCC defence lawyer Nigeria, bail application Nigeria, criminal appeals Supreme Court",
     h1: "Criminal Defense & White-Collar Advocacy in Nigeria",
@@ -769,7 +769,7 @@ export const sectors = [
       "Uncompromising defence of liberty, constitutional presumption of innocence, and fair trial rights across Nigerian criminal courts.",
     overview: [
       "Criminal allegations—whether white-collar financial charges, corporate regulatory offences, or serious indictments—place a client's liberty, reputation, and livelihood on the line. Under the Administration of Criminal Justice Act (ACJA) 2015 and state Administration of Criminal Justice Laws, early strategic intervention is decisive.",
-      "D.C. Denwigwe SAN & Associates defends individuals and corporate executives from initial police, EFCC, or ICPC investigation stages through bail applications, no-case submissions, full trials, and criminal appeals to the Court of Appeal and Supreme Court."
+      "D. C. Denwigwe SAN and Associates defends individuals and corporate executives from initial police, EFCC, or ICPC investigation stages through bail applications, no-case submissions, full trials, and criminal appeals to the Court of Appeal and Supreme Court."
     ],
     keyServices: [
       {
@@ -835,7 +835,7 @@ export const sectors = [
       "Advising on cross-border transactions, foreign direct investment, and international trade agreements. We help foreign investors navigate the Nigerian legal and regulatory landscape.",
     seoTitle: "International Trade & FDI Lawyers | D.C. Denwigwe SAN Nigeria",
     seoDescription:
-      "Foreign direct investment, NIPC approvals, expatriate quotas, AfCFTA trade, and cross-border contracts in Nigeria by D.C. Denwigwe SAN & Associates.",
+      "Foreign direct investment, NIPC approvals, expatriate quotas, AfCFTA trade, and cross-border contracts in Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "foreign investment lawyer Nigeria, NIPC registration lawyer, international trade law Nigeria, AfCFTA lawyer, expatriate quota Nigeria",
     h1: "International Trade & Foreign Investment Law in Nigeria",
@@ -909,7 +909,7 @@ export const sectors = [
       "Navigating the complexities of medical negligence, healthcare regulation, and patients' rights. We provide expert counsel to healthcare providers and individuals in the medical sector.",
     seoTitle: "Healthcare & Medical Law Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "Medical negligence defence and claims, MDCN/NAFDAC compliance, hospital governance, and patients' rights in Nigeria by D.C. Denwigwe SAN & Associates.",
+      "Medical negligence defence and claims, MDCN/NAFDAC compliance, hospital governance, and patients' rights in Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "medical negligence lawyer Nigeria, healthcare law firm Owerri, MDCN disciplinary defence, NAFDAC compliance lawyer, patients rights Nigeria",
     h1: "Healthcare & Medical Law Practice in Nigeria",
@@ -983,7 +983,7 @@ export const sectors = [
       "Providing legal frameworks for the digital economy, including data privacy compliance (NDPR), software licensing, and legal advisory for technology-driven enterprises.",
     seoTitle: "Tech & Data Protection Lawyers Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "Nigeria Data Protection Act (NDPA) compliance, NDPC audits, SaaS & software contracts, and digital business counsel by D.C. Denwigwe SAN & Associates.",
+      "Nigeria Data Protection Act (NDPA) compliance, NDPC audits, SaaS & software contracts, and digital business counsel by D. C. Denwigwe SAN and Associates.",
     keywords:
       "data protection lawyer Nigeria, NDPA compliance lawyer, technology law firm Nigeria, software licensing lawyer, NDPC privacy audit",
     h1: "Technology & Data Protection Law in Nigeria",
@@ -1057,7 +1057,7 @@ export const sectors = [
       "Advising on environmental impact assessments, carbon credit regulations, and climate change litigation. We help clients navigate Nigeria's evolving environmental regulatory landscape.",
     seoTitle: "Environmental & Climate Lawyers Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "EIA compliance, NESREA and NOSDRA regulations, environmental remediation, and climate litigation in Nigeria by D.C. Denwigwe SAN & Associates.",
+      "EIA compliance, NESREA and NOSDRA regulations, environmental remediation, and climate litigation in Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "environmental lawyer Nigeria, NESREA compliance, EIA Nigeria law, oil spill litigation Nigeria, climate law Nigeria",
     h1: "Environmental & Climate Law Practice in Nigeria",
@@ -1213,7 +1213,7 @@ export const sectors = [
       "Navigating the Cybercrimes (Prohibition, Prevention, etc.) Act, digital incident response, electronic evidence, and online fundamental rights.",
     overview: [
       "As financial services, commerce, and public discourse shift online, organizations and citizens face growing exposure under Nigeria's Cybercrimes (Prohibition, Prevention, etc.) Act 2015 (as amended in 2024), alongside constitutional protections for privacy and expression. Cyber incidents demand swift legal coordination alongside forensic containment.",
-      "D.C. Denwigwe SAN & Associates advises enterprises on cyber risk governance, statutory incident reporting, electronic fraud recovery, criminal cyber-charge defence, and the strict Section 84 Evidence Act standards required to admit digital and AI-generated evidence in Nigerian courts."
+      "D. C. Denwigwe SAN and Associates advises enterprises on cyber risk governance, statutory incident reporting, electronic fraud recovery, criminal cyber-charge defence, and the strict Section 84 Evidence Act standards required to admit digital and AI-generated evidence in Nigerian courts."
     ],
     keyServices: [
       {
@@ -1279,7 +1279,7 @@ export const sectors = [
       "Advising athletes, artists, and production companies on talent contracts, intellectual property rights, endorsement deals, and dispute resolution in the creative industry.",
     seoTitle: "Sports & Entertainment Lawyers Nigeria | D.C. Denwigwe SAN",
     seoDescription:
-      "Music, film, Nollywood, talent contracts, endorsement deals, copyright royalties, and sports disputes in Nigeria by D.C. Denwigwe SAN & Associates.",
+      "Music, film, Nollywood, talent contracts, endorsement deals, copyright royalties, and sports disputes in Nigeria by D. C. Denwigwe SAN and Associates.",
     keywords:
       "entertainment lawyer Nigeria, music and film lawyer Nigeria, sports law firm Nigeria, talent contract lawyer, copyright royalties Nigeria",
     h1: "Sports & Entertainment Law in Nigeria",
@@ -1435,7 +1435,7 @@ export const sectors = [
       "Vigorous enforcement of Chapter IV fundamental rights, unlawful detention remedies, property protections, and access to justice across Nigeria.",
     overview: [
       "Chapter IV of the 1999 Constitution and the African Charter on Human and Peoples' Rights guarantee every person in Nigeria the right to life, human dignity, personal liberty, fair hearing, privacy, and ownership of property. When state agencies or private actors abuse power, the Fundamental Rights (Enforcement Procedure) Rules 2009 provide a rapid constitutional remedy.",
-      "D.C. Denwigwe SAN & Associates prosecutes fundamental rights enforcement applications, challenges unlawful arrest, detention, and compulsory property seizure, and advances public interest litigation defending vulnerable individuals and communities."
+      "D. C. Denwigwe SAN and Associates prosecutes fundamental rights enforcement applications, challenges unlawful arrest, detention, and compulsory property seizure, and advances public interest litigation defending vulnerable individuals and communities."
     ],
     keyServices: [
       {
@@ -1575,7 +1575,7 @@ export const sectors = [
       "Comprehensive support for the startup ecosystem, from seed funding and venture capital investment to intellectual property protection and exit strategies.",
     seoTitle: "Startup & Venture Capital Lawyers | D.C. Denwigwe SAN Nigeria",
     seoDescription:
-      "Startup incorporation, SAFE notes, priced equity rounds, Nigeria Startup Act labelling, and founder agreements by D.C. Denwigwe SAN & Associates.",
+      "Startup incorporation, SAFE notes, priced equity rounds, Nigeria Startup Act labelling, and founder agreements by D. C. Denwigwe SAN and Associates.",
     keywords:
       "startup lawyer Nigeria, venture capital lawyer Nigeria, SAFE note Nigeria, Nigeria Startup Act label, founders agreement lawyer",
     h1: "Startup & Venture Capital Law in Nigeria",
