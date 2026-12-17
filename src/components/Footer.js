@@ -87,7 +87,7 @@ export default function Footer() {
             </div>
             <div className="mb-3 text-white">
               <p className="mb-1" style={{ fontSize: '0.95rem' }}>
-                <strong>Email:</strong> <a href="mailto:contact@dcdenwigwe.com" className="text-white opacity-75 text-decoration-none hover-primary">contact@dcdenwigwe.com</a>
+                <strong>Email:</strong> <a href="mailto:denwigweowerri@gmail.com" className="text-white opacity-75 text-decoration-none hover-primary">denwigweowerri@gmail.com</a>
               </p>
               <p className="mb-0" style={{ fontSize: '0.95rem' }}>
                 <strong>Phone:</strong>{' '}

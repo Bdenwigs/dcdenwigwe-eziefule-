@@ -114,7 +114,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
             </div>
             <div className="col-lg-4" data-aos="zoom-in">
                 <Image 
-                  src="/images/uncled3.jpg"
+                  src="/images/wigs.avif"
                   alt="Firm image"
                   width={400}
                   height={300}
