@@ -1,35 +1,59 @@
 export const revalidate = 60;
 
 
+import { cache } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import EditorialPortableText from '@/components/EditorialPortableText';
+import FaqSection, {
+  buildFaqJsonLd,
+  extractPortableTextExcerpt,
+  getValidFaqs,
+} from '@/components/FaqSection';
 import { sanityClient, urlFor } from '@/lib/sanity.client';
 import { caseStudyBySlugQuery } from '@/lib/sanity.queries';
 
 const SITE_URL = 'https://www.dcdenwigwe.com';
+const OG_IMAGE = '/images/case.jpg';
+
+const getCaseStudyBySlug = cache(async (slug) => {
+  try {
+    return await sanityClient.fetch(caseStudyBySlugQuery, { slug });
+  } catch (error) {
+    console.error("Error fetching case study:", error);
+    return null;
+  }
+});
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  let cs = null;
-  try {
-    cs = await sanityClient.fetch(caseStudyBySlugQuery, { slug });
-  } catch (error) {
-    console.error("Error fetching metadata for case study:", error);
-  }
+  const cs = await getCaseStudyBySlug(slug);
 
   if (!cs) {
     return { title: 'Case Study Not Found | D. C. Denwigwe SAN and Associates' };
   }
 
-  const title = `${cs.title} | D. C. Denwigwe SAN and Associates`;
+  const seoTitle = cs.seoTitle?.trim();
+  const title = seoTitle || `${cs.title} | D. C. DENWIGWE SAN AND ASSOCIATES`;
   const description =
-    cs.summary ||
+    cs.seoDescription?.trim() ||
+    cs.summary?.trim() ||
+    extractPortableTextExcerpt(cs.details) ||
     `Legal case study and client outcome in ${cs.practiceArea || cs.clientIndustry || 'Nigerian law'} by D. C. Denwigwe SAN and Associates.`;
-  const imageUrl = cs.image
-    ? urlFor(cs.image).width(1200).height(630).url()
-    : undefined;
+  const ogImage = cs.image
+    ? {
+        url: urlFor(cs.image).width(1200).height(630).url(),
+        width: 1200,
+        height: 630,
+        alt: seoTitle || cs.title,
+      }
+    : {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: seoTitle || cs.title,
+      };
   const publishedTime = cs.publishDate || cs._createdAt;
   const modifiedTime = cs._updatedAt || publishedTime;
 
@@ -46,31 +70,32 @@ export async function generateMetadata({ params }) {
       type: 'article',
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
-      ...(imageUrl ? { images: [{ url: imageUrl, alt: cs.title }] } : {}),
+      images: [ogImage],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      ...(imageUrl ? { images: [imageUrl] } : {}),
+      images: [ogImage.url],
     },
   };
 }
 
 export default async function CaseStudyPage({ params }) {
   const { slug } = await params;
-  let cs = null;
-  try {
-    cs = await sanityClient.fetch(caseStudyBySlugQuery, { slug });
-  } catch (error) {
-    console.error("Error fetching case study:", error);
-  }
+  const cs = await getCaseStudyBySlug(slug);
 
   if (!cs) {
     return notFound();
   }
 
   const caseStudyUrl = `${SITE_URL}/case-studies/${slug}`;
+  const seoTitle = cs.seoTitle?.trim();
+  const caseStudyDescription =
+    cs.seoDescription?.trim() ||
+    cs.summary?.trim() ||
+    extractPortableTextExcerpt(cs.details) ||
+    `Legal case study and client outcome by D. C. Denwigwe SAN and Associates.`;
   const jsonLdImage = cs.image
     ? urlFor(cs.image).width(1200).height(630).url()
     : `${SITE_URL}/images/logoeziefule.png`;
@@ -78,10 +103,8 @@ export default async function CaseStudyPage({ params }) {
   const caseStudyJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: cs.title,
-    description:
-      cs.summary ||
-      `Legal case study and client outcome by D. C. Denwigwe SAN and Associates.`,
+    headline: seoTitle || cs.title,
+    description: caseStudyDescription,
     image: [jsonLdImage],
     datePublished: cs.publishDate || cs._createdAt,
     dateModified: cs._updatedAt || cs.publishDate || cs._createdAt,
@@ -106,6 +129,9 @@ export default async function CaseStudyPage({ params }) {
     },
   };
 
+  const faqs = getValidFaqs(cs.faqs);
+  const faqJsonLd = buildFaqJsonLd(faqs);
+
   return (
     <main>
       <script
@@ -114,6 +140,14 @@ export default async function CaseStudyPage({ params }) {
           __html: JSON.stringify(caseStudyJsonLd).replace(/</g, '\\u003c'),
         }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       <header className="subpage-header case">
         <div className="container p-0" style={{ maxWidth: '1600px' }}>
           <Link href="/case-studies" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary">&larr; Back to Case Studies</Link>
@@ -164,6 +198,8 @@ export default async function CaseStudyPage({ params }) {
           </div>
         </div>
       </section>
+
+      <FaqSection faqs={faqs} accordionId="caseStudyFaqAccordion" />
     </main>
   );
 }

@@ -1,35 +1,58 @@
 export const revalidate = 60;
 
+import { cache } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import EditorialPortableText from '@/components/EditorialPortableText';
+import FaqSection, {
+  buildFaqJsonLd,
+  extractPortableTextExcerpt,
+  getValidFaqs,
+} from '@/components/FaqSection';
 import { sanityClient, urlFor } from '@/lib/sanity.client';
 import { articleBySlugQuery } from '@/lib/sanity.queries';
 
 const SITE_URL = 'https://www.dcdenwigwe.com';
+const OG_IMAGE = '/images/articles.avif';
+
+const getArticleBySlug = cache(async (slug) => {
+  try {
+    return await sanityClient.fetch(articleBySlugQuery, { slug });
+  } catch (error) {
+    console.error("Error fetching article:", error);
+    return null;
+  }
+});
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  let article = null;
-  try {
-    article = await sanityClient.fetch(articleBySlugQuery, { slug });
-  } catch (error) {
-    console.error("Error fetching metadata for article:", error);
-  }
+  const article = await getArticleBySlug(slug);
 
   if (!article) {
     return { title: 'Article Not Found | D. C. Denwigwe SAN and Associates' };
   }
 
-  const title = `${article.title} | D. C. Denwigwe SAN and Associates`;
+  const seoTitle = article.seoTitle?.trim();
+  const title = seoTitle || `${article.title} | D. C. DENWIGWE SAN AND ASSOCIATES`;
   const description =
-    article.seoDescription ||
-    article.excerpt ||
+    article.seoDescription?.trim() ||
+    article.excerpt?.trim() ||
+    extractPortableTextExcerpt(article.body) ||
     `Legal analysis and insights on ${article.title} by D. C. Denwigwe SAN and Associates.`;
-  const imageUrl = article.coverImage
-    ? urlFor(article.coverImage).width(1200).height(630).url()
-    : undefined;
+  const ogImage = article.coverImage
+    ? {
+        url: urlFor(article.coverImage).width(1200).height(630).url(),
+        width: 1200,
+        height: 630,
+        alt: seoTitle || article.title,
+      }
+    : {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: seoTitle || article.title,
+      };
   const publishedTime = article.publishedAt || article._createdAt;
   const modifiedTime = article._updatedAt || publishedTime;
 
@@ -48,31 +71,32 @@ export async function generateMetadata({ params }) {
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
       ...(article.author ? { authors: [article.author] } : {}),
-      ...(imageUrl ? { images: [{ url: imageUrl, alt: article.title }] } : {}),
+      images: [ogImage],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      ...(imageUrl ? { images: [imageUrl] } : {}),
+      images: [ogImage.url],
     },
   };
 }
 
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
-  let article = null;
-  try {
-    article = await sanityClient.fetch(articleBySlugQuery, { slug });
-  } catch (error) {
-    console.error("Error fetching article:", error);
-  }
+  const article = await getArticleBySlug(slug);
 
   if (!article) {
     return notFound();
   }
 
   const articleUrl = `${SITE_URL}/articles/${slug}`;
+  const seoTitle = article.seoTitle?.trim();
+  const articleDescription =
+    article.seoDescription?.trim() ||
+    article.excerpt?.trim() ||
+    extractPortableTextExcerpt(article.body) ||
+    `Legal analysis and insights on ${article.title} by D. C. Denwigwe SAN and Associates.`;
   const jsonLdImage = article.coverImage
     ? urlFor(article.coverImage).width(1200).height(630).url()
     : `${SITE_URL}/images/logoeziefule.png`;
@@ -80,11 +104,8 @@ export default async function ArticlePage({ params }) {
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: article.title,
-    description:
-      article.seoDescription ||
-      article.excerpt ||
-      `Legal analysis and insights on ${article.title} by D. C. Denwigwe SAN and Associates.`,
+    headline: seoTitle || article.title,
+    description: articleDescription,
     image: [jsonLdImage],
     datePublished: article.publishedAt || article._createdAt,
     dateModified: article._updatedAt || article.publishedAt || article._createdAt,
@@ -106,6 +127,9 @@ export default async function ArticlePage({ params }) {
     },
   };
 
+  const faqs = getValidFaqs(article.faqs);
+  const faqJsonLd = buildFaqJsonLd(faqs);
+
   return (
     <main>
       <script
@@ -114,6 +138,14 @@ export default async function ArticlePage({ params }) {
           __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c'),
         }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       <header className="subpage-header articles">
         <div className="container p-0" style={{ maxWidth: '1600px' }}>
           <Link href="/articles" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary">&larr; Back to Articles</Link>
@@ -155,6 +187,8 @@ export default async function ArticlePage({ params }) {
           </div>
         </div>
       </section>
+
+      <FaqSection faqs={faqs} accordionId="articleFaqAccordion" />
     </main>
   );
 }

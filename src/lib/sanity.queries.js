@@ -62,8 +62,21 @@ export const allCaseStudiesQuery = `*[_type == "caseStudy"] | order(publishDate 
 }`;
 
 // Single Document Queries by Slug
-export const articleBySlugQuery = `*[_type == "article" && slug.current == $slug][0] { ..., "slug": slug.current }`;
-export const caseStudyBySlugQuery = `*[_type == "caseStudy" && slug.current == $slug][0] { ..., "slug": slug.current, "practiceArea": relatedPracticeArea->title }`;
+export const articleBySlugQuery = `*[_type == "article" && slug.current == $slug][0] {
+  ...,
+  "slug": slug.current,
+  seoTitle,
+  seoDescription,
+  faqs[] { question, answer }
+}`;
+export const caseStudyBySlugQuery = `*[_type == "caseStudy" && slug.current == $slug][0] {
+  ...,
+  "slug": slug.current,
+  "practiceArea": relatedPracticeArea->title,
+  seoTitle,
+  seoDescription,
+  faqs[] { question, answer }
+}`;
 export const teamMemberBySlugQuery = `*[_type == "teamMember" && slug.current == $slug][0] { ..., "slug": slug.current, "position": role, "practiceAreas": practiceAreas[]->title }`;
 export const practiceAreaBySlugQuery = `*[_type == "practiceArea" && slug.current == $slug][0] { 
   ..., 
