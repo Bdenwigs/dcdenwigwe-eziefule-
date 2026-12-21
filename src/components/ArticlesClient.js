@@ -37,16 +37,16 @@ export default function ArticlesClient({ initialArticles }) {
 
   return (
     <main>
-      <header className="subpage-header articles" data-aos="fade-down">
+      <header className="subpage-header articles">
         <div className="container p-0">
-          <h1 className='display-2 mb-4 text-shadow fw-bold'>Articles & Insights</h1>
-          <p className="lead fw-normal opacity-100 fs-4 mb-0" style={{ color: '#ccb68e' }}>Stay informed with the latest legal news and analysis.</p>
+          <h1 className='display-2 mb-4 text-shadow fw-bold hero-reveal'>Articles & Insights</h1>
+          <p className="lead fw-normal opacity-100 fs-4 mb-0 hero-reveal hero-delay-1" style={{ color: '#ccb68e' }}>Stay informed with the latest legal news and analysis.</p>
         </div>
       </header>
 
-      <section className="container p-0 py-5" data-aos="fade-up">
+      <section className="container p-0 py-5">
         {/* Search and Category Filter */}
-        <div className="row g-3 mb-5 bg-white p-4 rounded shadow-sm border mx-0">
+        <div className="row g-3 mb-5 bg-white p-4 rounded shadow-sm border mx-0 reveal-up">
           <div className="col-md-8">
             <label className="form-label fw-bold small text-uppercase">Search Articles</label>
             <input 
@@ -69,7 +69,7 @@ export default function ArticlesClient({ initialArticles }) {
         <div className="row g-5">
           {currentPosts.length > 0 ? (
             currentPosts.map((article, index) => (
-              <div key={index} className="col-md-6 col-lg-4">
+              <div key={article.slug || index} className={`col-md-6 col-lg-4 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
                 <article className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all">
                   <div className="position-relative" style={{ height: '200px' }}>
                     {article.coverImage ? (
@@ -85,7 +85,7 @@ export default function ArticlesClient({ initialArticles }) {
                     <p className="text-muted small mb-2">{new Date(article.publishDate || article._updatedAt || article._createdAt).toLocaleDateString('en-NG', { dateStyle: 'long' })}</p>
                     <h2 className="h5 fw-bold mb-3">{article.title}</h2>
                     <p className="card-text text-muted small line-clamp-3 mb-4">{article.excerpt}</p>
-                    <Link href={`/articles/${article.slug}`} className="btn btn-sm btn-outline-primary fw-bold">Read More &rarr;</Link>
+                    <Link href={`/articles/${article.slug}`} className="btn btn-sm btn-outline-primary fw-bold">Read More <span className="btn-arrow">&rarr;</span></Link>
                   </div>
                 </article>
               </div>

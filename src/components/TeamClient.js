@@ -32,8 +32,8 @@ const getRolePriority = (role) => {
   return 100; // Others
 };
 
-const LeadershipCard = ({ lawyer, title }) => (
-  <div className="col-lg-6" data-aos="fade-up">
+const LeadershipCard = ({ lawyer, title, delayClass = '' }) => (
+  <div className={`col-lg-6 reveal-up ${delayClass}`.trim()}>
     <Link href={lawyer ? `/team/${lawyer.slug}` : '#'} className="text-decoration-none text-dark">
       <div className="card border-0 shadow-lg overflow-hidden h-100 bg-white leadership-card hover-lift transition-all">
         <div className="row g-0 h-100">
@@ -65,7 +65,7 @@ const LeadershipCard = ({ lawyer, title }) => (
                 )}
               </div>
               <div className="mt-4 fw-bold text-primary">
-                View Full Profile &rarr;
+                View Full Profile <span className="btn-arrow">&rarr;</span>
               </div>
             </div>
           </div>
@@ -120,17 +120,17 @@ export default function TeamClient({ initialLawyers }) {
 
   return (
     <main>
-      <header className="subpage-header team" data-aos="fade-down">
+      <header className="subpage-header team">
         <div className="container p-0">
-          <h1 className="fw-bold display-2 mb-4 text-shadow">Our Team</h1>
-          <p className="lead opacity-75 fs-4">Meet the Expert Lawyers Behind D. C. Denwigwe SAN and Associates.</p>
+          <h1 className="fw-bold display-2 mb-4 text-shadow hero-reveal">Our Team</h1>
+          <p className="lead opacity-75 fs-4 hero-reveal hero-delay-1">Meet the Expert Lawyers Behind D. C. Denwigwe SAN and Associates.</p>
         </div>
       </header>
 
       {/* Our Leadership Section */}
       <section className="py-5 bg-light border-bottom">
         <div className="container p-0 py-lg-5">
-          <div className="text-center mb-5" data-aos="fade-up">
+          <div className="text-center mb-5 reveal-up">
             <p className="text-primary text-uppercase fw-bold mb-3" style={{ letterSpacing: '3px', color: '#996515 !important' }}>Leadership & Authority</p>
             <h2 className="display-4 fw-bold">Our Leadership</h2>
             <div className="mx-auto bg-primary mt-3" style={{ width: '80px', height: '4px', backgroundColor: '#996515' }}></div>
@@ -138,19 +138,19 @@ export default function TeamClient({ initialLawyers }) {
           
           <div className="row g-4 justify-content-center">
             <LeadershipCard lawyer={principal} title="Principal of the Firm" />
-            <LeadershipCard lawyer={headOfChambers} title="Head of Chambers" />
+            <LeadershipCard lawyer={headOfChambers} title="Head of Chambers" delayClass="delay-1" />
           </div>
         </div>
       </section>
 
-      <section className="container p-0 py-5" data-aos="fade-up">
-        <div className="text-center mb-5">
+      <section className="container p-0 py-5">
+        <div className="text-center mb-5 reveal-up">
             <h2 className="fw-bold h1">Legal Professionals</h2>
             <p className="text-muted">Browse our full list of experienced attorneys and legal advisors.</p>
         </div>
 
         {/* Filters and Search */}
-        <div className="row g-3 mb-5 bg-white p-4 rounded shadow-sm border mx-0">
+        <div className="row g-3 mb-5 bg-white p-4 rounded shadow-sm border mx-0 reveal-up delay-1">
           <div className="col-md-4">
             <label className="form-label fw-bold small text-uppercase">Search</label>
             <input 
@@ -180,7 +180,7 @@ export default function TeamClient({ initialLawyers }) {
         <div className="row g-5">
           {filteredLawyers.length > 0 ? (
             filteredLawyers.map((lawyer, index) => (
-              <div key={index} className="col-md-6 col-lg-4">
+              <div key={lawyer.slug || index} className={`col-md-6 col-lg-4 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
                 <Link href={`/team/${lawyer.slug}`} className="text-decoration-none group">
                   <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all">
                     <div className="position-relative" style={{ height: '350px' }}>

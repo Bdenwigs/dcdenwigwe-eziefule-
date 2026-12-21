@@ -148,9 +148,9 @@ export default async function ArticlePage({ params }) {
       )}
       <header className="subpage-header articles">
         <div className="container p-0" style={{ maxWidth: '1600px' }}>
-          <Link href="/articles" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary">&larr; Back to Articles</Link>
-          <h1 className="display-4 fw-bold">{article.title}</h1>
-          <div className="d-flex align-items-center gap-3 mt-3">
+          <Link href="/articles" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary hero-reveal">&larr; Back to Articles</Link>
+          <h1 className="display-4 fw-bold hero-reveal hero-delay-1">{article.title}</h1>
+          <div className="d-flex align-items-center gap-3 mt-3 hero-reveal hero-delay-2">
              <span className="badge bg-primary text-uppercase">{article.category?.replace('-', ' ')}</span>
              <span className="text-white opacity-75 small">{new Date(article._updatedAt || article._createdAt).toLocaleDateString('en-NG', { dateStyle: 'long' })}</span>
           </div>
@@ -161,12 +161,12 @@ export default async function ArticlePage({ params }) {
         <div className="row justify-content-center">
           <div className="col-12">
             {article.coverImage && (
-              <div className="position-relative mb-5 rounded shadow-sm overflow-hidden" style={{ height: '500px' }}>
+              <div className="position-relative mb-5 rounded shadow-sm overflow-hidden reveal-scale" style={{ height: '500px' }}>
                 <Image src={urlFor(article.coverImage).url()} alt={article.title} fill className="object-cover" />
               </div>
             )}
 
-            <div className="bg-white p-4 p-md-5 rounded shadow-sm border">
+            <div className="bg-white p-4 p-md-5 rounded shadow-sm border reveal-up">
                <div className="mb-4 pb-4 border-bottom d-flex justify-content-between align-items-center">
                  <p className="mb-0 text-muted">Written by: <strong className="text-dark">{article.author || 'D. C. Denwigwe SAN and Associates'}</strong></p>
                </div>

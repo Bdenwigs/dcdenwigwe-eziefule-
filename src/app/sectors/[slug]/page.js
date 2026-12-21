@@ -130,10 +130,10 @@ export default async function SectorDetailPage({ params }) {
         className="subpage-header sector position-relative d-flex align-items-center overflow-hidden"
         style={{ minHeight: '75vh' }}
       >
-        <div className="container position-relative z-index-2 py-5" data-aos="fade-right">
+        <div className="container position-relative z-index-2 py-5">
           <div className="row">
             <div className="col-xl-9 col-lg-10">
-              <div className="mb-3 pt-4 mt-4">
+              <div className="mb-3 pt-4 mt-4 hero-reveal">
                 <Link
                   href="/sectors"
                   className="text-white opacity-75 text-decoration-none small d-inline-block mb-3 hover-primary"
@@ -150,23 +150,25 @@ export default async function SectorDetailPage({ params }) {
                 </div>
               </div>
               <h1
-                className="display-3 fw-bold mb-4 text-shadow"
+                className="display-3 fw-bold mb-4 text-shadow hero-reveal hero-delay-1"
                 style={{ fontFamily: 'Tahoma, sans-serif' }}
               >
                 {sector.h1}
               </h1>
               <p
-                className="lead fs-4 opacity-90 text-white mb-5"
+                className="lead fs-4 opacity-90 text-white mb-5 hero-reveal hero-delay-2"
                 style={{ maxWidth: '820px', lineHeight: '1.5' }}
               >
                 {sector.heroSubtitle}
               </p>
-              <Link
-                href="/contact"
-                className="btn btn-primary btn-sm px-5 py-2 fw-bold rounded-pill shadow-sm text-uppercase"
-              >
-                Schedule a Consultation
-              </Link>
+              <div className="hero-reveal hero-delay-2">
+                <Link
+                  href="/contact"
+                  className="btn btn-primary btn-sm px-5 py-2 fw-bold rounded-pill shadow-sm text-uppercase"
+                >
+                  Schedule a Consultation
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -174,9 +176,9 @@ export default async function SectorDetailPage({ params }) {
 
       {/* Nigerian Regulatory & Legal Landscape + Why Choose Us */}
       <section className="py-5 py-lg-10 bg-white">
-        <div className="container" data-aos="fade-up">
+        <div className="container">
           <div className="row g-5 align-items-start">
-            <div className="col-lg-7">
+            <div className="col-lg-7 reveal-left">
               <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">
                 Nigerian Regulatory &amp; Legal Landscape
               </p>
@@ -192,7 +194,7 @@ export default async function SectorDetailPage({ params }) {
             </div>
 
             <div className="col-lg-5 sticky-lg-top" style={{ top: '110px' }}>
-              <div className="bg-light p-4 p-xl-5 rounded-4 shadow-sm border-top border-5 border-golden">
+              <div className="bg-light p-4 p-xl-5 rounded-4 shadow-sm border-top border-5 border-golden reveal-right delay-1">
                 <h2 className="h3 fw-bold mb-3 text-dark">
                   Our Approach to Representation 
                 </h2>
@@ -223,8 +225,8 @@ export default async function SectorDetailPage({ params }) {
 
       {/* Key Legal & Regulatory Services */}
       <section className="py-5 py-lg-10 bg-light">
-        <div className="container" data-aos="fade-up">
-          <div className="row justify-content-center text-center mb-5">
+        <div className="container">
+          <div className="row justify-content-center text-center mb-5 reveal-up">
             <div className="col-xl-8">
               <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">
                 Scope of Representation
@@ -241,7 +243,7 @@ export default async function SectorDetailPage({ params }) {
 
           <div className="row g-4 justify-content-center">
             {sector.keyServices.map((service, index) => (
-              <div key={index} className="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay={index * 50}>
+              <div key={index} className={`col-lg-6 col-md-6 reveal-up ${index % 2 === 1 ? 'delay-1' : ''}`.trim()}>
                 <div className="card h-100 border-0 shadow-sm rounded-4 p-4 p-xl-5 transition-all hover-lift bg-white">
                   <div className="mb-4">
                     <div
@@ -262,8 +264,8 @@ export default async function SectorDetailPage({ params }) {
 
       {/* Frequently Asked Questions */}
       <section className="py-5 py-lg-10 bg-white">
-        <div className="container" data-aos="fade-up">
-          <div className="row justify-content-center text-center mb-5">
+        <div className="container">
+          <div className="row justify-content-center text-center mb-5 reveal-up">
             <div className="col-xl-8">
               <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">
                 Client Guidance
@@ -275,7 +277,7 @@ export default async function SectorDetailPage({ params }) {
             </div>
           </div>
 
-          <div className="row justify-content-center">
+          <div className="row justify-content-center reveal-up delay-1">
             <div className="col-lg-9">
               <div className="accordion" id="sectorFaqAccordion">
                 {sector.faqs.map((faq, index) => {
@@ -320,8 +322,8 @@ export default async function SectorDetailPage({ params }) {
 
       {/* Related Practice Areas & Case Studies */}
       <section className="py-5 bg-light">
-        <div className="container py-lg-4" data-aos="fade-up">
-          <div className="text-center mb-5">
+        <div className="container py-lg-4">
+          <div className="text-center mb-5 reveal-up">
             <p className="text-golden fw-bold text-uppercase mb-2 tracking-widest">
               Explore Further
             </p>
@@ -333,7 +335,7 @@ export default async function SectorDetailPage({ params }) {
 
           <div className="row g-4 justify-content-center">
             {sector.relatedLinks.map((item, idx) => (
-              <div key={idx} className="col-lg-4 col-md-6">
+              <div key={idx} className={`col-lg-4 col-md-6 reveal-up ${['', 'delay-1', 'delay-2'][idx % 3]}`.trim()}>
                 <Link href={item.href} className="text-decoration-none d-block h-100">
                   <div className="card h-100 border-0 shadow-sm rounded-4 p-4 transition-all hover-lift bg-white">
                     <span className="badge btn text-uppercase align-self-start mb-3 px-3 py-2">
@@ -341,7 +343,7 @@ export default async function SectorDetailPage({ params }) {
                     </span>
                     <h3 className="h5 fw-bold text-dark mb-3">{item.label}</h3>
                     <span className="fw-bold text-golden mt-auto small text-uppercase">
-                      Explore {item.type} &rarr;
+                      Explore {item.type} <span className="btn-arrow">&rarr;</span>
                     </span>
                   </div>
                 </Link>
@@ -349,7 +351,7 @@ export default async function SectorDetailPage({ params }) {
             ))}
           </div>
 
-          <div className="text-center mt-5 d-flex justify-content-center gap-3 flex-wrap">
+          <div className="text-center mt-5 d-flex justify-content-center gap-3 flex-wrap reveal-up delay-2">
             <Link href="/services" className="btn btn-outline-primary px-4 py-2 fw-bold rounded-pill">
               View All Services
             </Link>
@@ -372,18 +374,20 @@ export default async function SectorDetailPage({ params }) {
         <div className="container position-relative z-index-1 py-5">
           <div className="row justify-content-center">
             <div className="col-xl-8 col-lg-10">
-              <h2 className="display-4 fw-bold mb-4">
+              <h2 className="display-4 fw-bold mb-4 reveal-up">
                 Need Specialized Counsel in {sector.title}?
               </h2>
-              <p className="lead mb-5 fs-4 opacity-75">
+              <p className="lead mb-5 fs-4 opacity-75 reveal-up delay-1">
                 Consult with Chief D.C. Denwigwe, SAN and our team at Eziefule Chambers for authoritative representation across Nigeria.
               </p>
-              <Link
-                href="/contact"
-                className="btn btn-primary btn-md px-5 py-4 fw-bold rounded-pill shadow-lg text-uppercase tracking-widest"
-              >
-                Schedule a Consultation
-              </Link>
+              <div className="reveal-up delay-2">
+                <Link
+                  href="/contact"
+                  className="btn btn-primary btn-md px-5 py-4 fw-bold rounded-pill shadow-lg text-uppercase tracking-widest"
+                >
+                  Schedule a Consultation
+                </Link>
+              </div>
             </div>
           </div>
         </div>

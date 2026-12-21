@@ -3,6 +3,12 @@
   --foreground: #171717;
   --brand-primary: #004a99;
   --brand-secondary: #002d5e;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-duration: 680ms;
+}
+
+html, body {
+  overflow-x: clip;
 }
 
 /* Typography */
@@ -103,14 +109,31 @@ body {
 .btn {
   background-color: #ccb78e !important;
   color: #fff !important;
-  transition: all 0.3s ease-in-out !important;
+  transition: transform 0.28s var(--motion-ease), background-color 0.28s ease, box-shadow 0.28s var(--motion-ease), border-color 0.28s ease !important;
   font-weight: 600 !important;
 }
 
 .btn:hover {
   background-color: #ceb277 !important;
   color: #fff !important;
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 24px rgba(153, 101, 21, 0.22);
+}
+
+.btn:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.28s var(--motion-ease);
+}
+
+a:hover .btn-arrow,
+button:hover .btn-arrow,
+.group:hover .btn-arrow,
+.card:hover .btn-arrow {
+  transform: translate3d(5px, 0, 0);
 }
 
 /* Specific overrides for outline buttons to match the solid brand look */
@@ -125,29 +148,128 @@ body {
 .text-primary { color: #212529 !important; }
 .text-golden { color: #ccb78e !important; }
 
-/* Hero and Hover Effects */
+/* Hero and Executive Motion System */
 .transition-all { 
-  transition: all 0.3s ease !important; 
+  transition: transform 0.38s var(--motion-ease), box-shadow 0.38s var(--motion-ease), color 0.28s ease, background-color 0.28s ease, border-color 0.28s ease, opacity 0.28s ease !important; 
+}
+
+.hover-lift {
+  transition: transform 0.38s var(--motion-ease), box-shadow 0.38s var(--motion-ease), border-color 0.38s var(--motion-ease);
 }
 
 .hover-lift:hover { 
-  transform: translateY(-10px); 
+  transform: translate3d(0, -5px, 0); 
 }
 
-/* Ensure visibility if AOS fails or is loading */
+.card.hover-lift:hover {
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1) !important;
+}
+
+@keyframes heroRevealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-reveal {
+  animation: heroRevealUp 650ms var(--motion-ease) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 110ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 220ms;
+}
+
+/* Default SSR & no-JS state: always visible */
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.reveal-scale,
 [data-aos] {
-  opacity: 1 !important;
-  transform: none !important;
-  visibility: visible !important;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
 }
 
-/* Only allow AOS to hide elements once the script has initialized */
-html.aos-init [data-aos] {
-  opacity: 0 !important;
+/* Hide pre-scroll elements only after MotionInit marks html.motion-ready */
+html.motion-ready .reveal-up:not(.is-visible),
+html.motion-ready [data-aos="fade-up"]:not(.is-visible),
+html.motion-ready [data-aos="fade-down"]:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
 }
 
-html.aos-init [data-aos].aos-animate {
-  opacity: 1 !important;
+html.motion-ready .reveal-left:not(.is-visible),
+html.motion-ready [data-aos="fade-right"]:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(-24px, 0, 0);
+}
+
+html.motion-ready .reveal-right:not(.is-visible),
+html.motion-ready [data-aos="fade-left"]:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+}
+
+html.motion-ready .reveal-scale:not(.is-visible),
+html.motion-ready [data-aos="zoom-in"]:not(.is-visible),
+html.motion-ready [data-aos="zoom-out"]:not(.is-visible) {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+html.motion-ready .reveal-up,
+html.motion-ready .reveal-left,
+html.motion-ready .reveal-right,
+html.motion-ready .reveal-scale,
+html.motion-ready [data-aos] {
+  transition: opacity var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease);
+}
+
+:where(html.motion-ready) :where(.reveal-up, .reveal-left, .reveal-right, .reveal-scale, [data-aos]).is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.delay-1 { transition-delay: 100ms !important; }
+.delay-2 { transition-delay: 200ms !important; }
+.delay-3 { transition-delay: 300ms !important; }
+.delay-4 { transition-delay: 400ms !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-delay-1,
+  .hero-delay-2 {
+    animation: none !important;
+  }
+
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn,
+  .btn:hover,
+  .btn-arrow,
+  .hover-lift,
+  .hover-lift:hover,
+  .transition-all {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 .text-slider .swiper-slide { 
@@ -175,10 +297,6 @@ html.aos-init [data-aos].aos-animate {
 .social-icon:hover {
   background-color: #ccb78e !important;
   transform: translateY(-3px);
-}
-
-.transition-all {
-  transition: all 0.3s ease !important;
 }
 
 /* Navbar Hamburger Icon */
@@ -279,11 +397,6 @@ a { text-decoration: none; color: inherit; }
 
 .card-icon:hover {
   color: #000000; /* black on hover */
-}
-
-.hover-lift:hover {
-  transform: translateY(-5px);
-  transition: transform 0.3s ease;
 }
 
 .card-bg {

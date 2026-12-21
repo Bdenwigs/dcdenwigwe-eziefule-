@@ -52,7 +52,7 @@ export default function FaqSection({ faqs, accordionId }) {
   return (
     <section className="py-5 bg-light">
       <div className="container p-0 py-lg-4" style={{ maxWidth: '1600px' }}>
-        <div className="row justify-content-center text-center mb-5">
+        <div className="row justify-content-center text-center mb-5 reveal-up">
           <div className="col-xl-8">
             <p
               className="fw-bold text-uppercase mb-3"
@@ -68,7 +68,7 @@ export default function FaqSection({ faqs, accordionId }) {
           </div>
         </div>
 
-        <div className="row justify-content-center">
+        <div className="row justify-content-center reveal-up delay-1">
           <div className="col-lg-9">
             <div className="accordion" id={accordionId}>
               {faqs.map((faq, index) => {

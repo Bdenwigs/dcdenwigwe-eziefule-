@@ -4,7 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BootstrapClient from "@/components/BootstrapClient";
-import AOSInit from "@/components/AOSInit";
+import MotionInit from "@/components/MotionInit";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -97,7 +97,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <AOSInit />
+        <MotionInit />
         <Navbar />
         {children}
         <Footer />

@@ -150,9 +150,9 @@ export default async function CaseStudyPage({ params }) {
       )}
       <header className="subpage-header case">
         <div className="container p-0" style={{ maxWidth: '1600px' }}>
-          <Link href="/case-studies" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary">&larr; Back to Case Studies</Link>
-          <h1 className="display-4 fw-bold">{cs.title}</h1>
-          <p className="lead opacity-75">{cs.clientIndustry}</p>
+          <Link href="/case-studies" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary hero-reveal">&larr; Back to Case Studies</Link>
+          <h1 className="display-4 fw-bold hero-reveal hero-delay-1">{cs.title}</h1>
+          <p className="lead opacity-75 hero-reveal hero-delay-2">{cs.clientIndustry}</p>
         </div>
       </header>
 
@@ -160,13 +160,13 @@ export default async function CaseStudyPage({ params }) {
         <div className="row justify-content-center">
           <div className="col-12">
             {cs.image && (
-              <div className="position-relative mb-5 rounded shadow-sm overflow-hidden" style={{ height: '400px' }}>
+              <div className="position-relative mb-5 rounded shadow-sm overflow-hidden reveal-scale" style={{ height: '400px' }}>
                 <Image src={urlFor(cs.image).url()} alt={cs.title} fill className="object-cover" />
               </div>
             )}
 
             <div className="row g-4 g-lg-5">
-              <div className="col-lg-3">
+              <div className="col-lg-3 reveal-left">
                 <div className="bg-light p-4 rounded shadow-sm border sticky-top" style={{ top: '100px' }}>
                   <h2 className="h5 fw-bold mb-4 border-bottom pb-2 text-primary">Case Details</h2>
                   <div className="mb-4">
@@ -180,7 +180,7 @@ export default async function CaseStudyPage({ params }) {
                 </div>
               </div>
 
-              <div className="col-lg-9">
+              <div className="col-lg-9 reveal-right delay-1">
                 <div className="bg-white p-4 p-md-5 rounded shadow-sm border">
                   {cs.details ? (
                     <div className="content-readable text-muted fs-5 lh-lg">

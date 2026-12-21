@@ -19,17 +19,17 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <main>
-      <header className="subpage-header contact mb-5" data-aos="fade-down">
+      <header className="subpage-header contact mb-5">
         <div className="container p-0 ">
-          <h1 className='display-2 mb-4 text-shadow fw-bold'>Contact Us</h1>
-          <p className="lead fw-normal opacity-100 fs-4 mb-0" style={{ color: '#ccb68e' }}>Get in touch with D. C. Denwigwe SAN and Associates today.</p>
+          <h1 className='display-2 mb-4 text-shadow fw-bold hero-reveal'>Contact Us</h1>
+          <p className="lead fw-normal opacity-100 fs-4 mb-0 hero-reveal hero-delay-1" style={{ color: '#ccb68e' }}>Get in touch with D. C. Denwigwe SAN and Associates today.</p>
         </div>
       </header>
 
-      <section className="container-fluid bg-white " data-aos="fade-up">
+      <section className="container-fluid bg-white ">
         <div className='container'>
         <div className="row g-5 pt-5 pb-5">
-          <div className="col-lg-7">
+          <div className="col-lg-7 reveal-left">
             <div className="p-5 bg-white rounded shadow-sm border">
               <h2 className=" mb-5 fw-bold text-golden fs-2">SEND US A MESSAGE</h2>
               <form>
@@ -50,7 +50,7 @@ export default function ContactPage() {
             </div>
           </div>
           
-          <div className="col-lg-5 ps-lg-5 pt-md-5 mt-lg-5">
+          <div className="col-lg-5 ps-lg-5 pt-md-5 mt-lg-5 reveal-right delay-1">
             <div className="mb-5 pt-md-5 ">
               <h2 className="fs-2 fw-bold mb-4 text-black">General Inquiries</h2>
               <p className="mb-4 text-black fs-4 fw-bold">Email: <span className="fw-normal">denwigweowerri@gmail.com</span></p>

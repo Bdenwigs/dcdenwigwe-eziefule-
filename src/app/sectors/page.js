@@ -21,12 +21,12 @@ export default function SectorsPage() {
   return (
     <main>
       {/* Header Section */}
-      <header className="subpage-header sector" data-aos="fade-down">
+      <header className="subpage-header sector">
         <div className="container p-0">
-          <h1 className="display-3 fw-bold mb-3" style={{ fontFamily: 'Tahoma, sans-serif' }}>
+          <h1 className="display-3 fw-bold mb-3 hero-reveal" style={{ fontFamily: 'Tahoma, sans-serif' }}>
             Sectors We Serve
           </h1>
-          <p className="lead fw-normal text-golden opacity-100 fs-4 mb-0" style={{ color: '#ccb68e' }}>
+          <p className="lead fw-normal text-golden opacity-100 fs-4 mb-0 hero-reveal hero-delay-1" style={{ color: '#ccb68e' }}>
             Comprehensive legal solutions across all sectors of Nigerian law.
           </p>
         </div>
@@ -34,7 +34,7 @@ export default function SectorsPage() {
 
       {/* Intro Section */}
       <section className="py-5 bg-white">
-        <div className="container p-0 py-lg-4" data-aos="fade-up">
+        <div className="container p-0 py-lg-4 reveal-up">
           <div className="row">
               <h2 className="display-5 fw-bold mb-4" style={{ fontFamily: 'Tahoma, sans-serif' }}>Our Practice Areas</h2>
               <p className="lead text-muted fs-5 lh-lg">
@@ -50,7 +50,7 @@ export default function SectorsPage() {
         <div className="container p-0 py-lg-4">
           <div className="row g-4 justify-content-center">
             {sectors.map((sector, index) => (
-              <div key={sector.slug || index} className="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={index * 50}>
+              <div key={sector.slug || index} className={`col-lg-4 col-md-6 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
                 <Link href={`/sectors/${sector.slug}`} className="text-decoration-none text-dark d-block h-100">
                   <div className="card h-100 border-0 shadow-sm rounded-4 p-4 p-xl-5 transition-all hover-lift bg-white">
                     <div className="mb-4">
@@ -77,9 +77,9 @@ export default function SectorsPage() {
           backgroundSize: '20px 20px'
         }}></div>
         <div className="container position-relative z-index-1 py-4">
-          <h2 className="display-5 fw-bold mb-4">Need Specialized Legal Counsel?</h2>
-          <p className="lead mb-5 opacity-75">Our team of experts is ready to navigate your legal challenges with precision and devotion.</p>
-          <div data-aos="fade-up" data-aos-delay="200">
+          <h2 className="display-5 fw-bold mb-4 reveal-up">Need Specialized Legal Counsel?</h2>
+          <p className="lead mb-5 opacity-75 reveal-up delay-1">Our team of experts is ready to navigate your legal challenges with precision and devotion.</p>
+          <div className="reveal-up delay-2">
             <Link href="/contact" className="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg text-uppercase">
               Schedule a Consultation
             </Link>

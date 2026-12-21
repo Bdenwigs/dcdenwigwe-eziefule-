@@ -65,10 +65,10 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
 
         <div className="position-absolute top-50 translate-middle-y w-100" style={{ zIndex: 10 }}>
           <div className="container p-0">
-            <div className="col-lg-8 text-white" data-aos="fade-right">
-              <h1 className="display-2 mb-4 text-shadow">D. C. DENWIGWE SAN AND ASSOCIATES</h1>
-              <p className="lead fs-3 mb-5 text-shadow">Delivering Trusted Legal Solutions in Nigeria and Beyond</p>
-              <div className="d-flex gap-3">
+            <div className="col-lg-8 text-white">
+              <h1 className="display-2 mb-4 text-shadow hero-reveal">D. C. DENWIGWE SAN AND ASSOCIATES</h1>
+              <p className="lead fs-3 mb-5 text-shadow hero-reveal hero-delay-1">Delivering Trusted Legal Solutions in Nigeria and Beyond</p>
+              <div className="d-flex gap-3 hero-reveal hero-delay-2">
                 <Link href="/services" className="btn btn-sm px-md-5 py-3 fw-bold text-uppercase">SCHEDULE A CONSULTATION</Link>
               </div>
             </div>
@@ -77,7 +77,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       </section>
 
       {/* Text Slider Section */}
-      <section className="py-3 shadow-sm" data-aos="fade-up">
+      <section className="py-3 shadow-sm reveal-up">
         <div className="container p-0">
           <div className="row">
             <div className="col-lg-12">
@@ -104,15 +104,15 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       <section className="py-5">
         <div className="container p-0">
           <div className="row g-4">
-            <div className="col-lg-4 py-4" data-aos="fade-right">
+            <div className="col-lg-4 py-4 reveal-left">
                 <p className='text-golden fs-5 fw-bold mb-3'>D. C. DENWIGWE SAN AND ASSOCIATES, EZIEFULE CHAMBERS</p>
                 <h2 className="mb-4">Your Premier Law Firm In Nigeria</h2>
                 <p className="text-muted mb-4">At D. C. Denwigwe SAN and Associates, Eziefule Chambers, the standard is excellence; we are relentless advocates for your success. As a top-tier law firm in Nigeria, our proven track record of dominating legal battles ensures that our clients receive deserving justice & outcomes.</p>
                 <Link href="/about" className="text-decoration-none">
-                  <span className="fs-5 text-golden fw-bold">Discover Our Edge &rarr;</span>
+                  <span className="fs-5 text-golden fw-bold">Discover Our Edge <span className="btn-arrow">&rarr;</span></span>
                 </Link>
             </div>
-            <div className="col-lg-4" data-aos="zoom-in">
+            <div className="col-lg-4 reveal-scale delay-1">
                 <Image 
                   src="/images/wigs.avif"
                   alt="Firm image"
@@ -123,7 +123,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                   loading="eager"
                 /> 
             </div>
-            <div className="col-lg-4 with py-4" data-aos="fade-left">
+            <div className="col-lg-4 with py-4 reveal-right delay-2">
               <p>With a deep understanding of the Nigerian legal system and a commitment to excellence, our team of seasoned lawyers navigates complex legal challenges with a strategic and assertive approach.</p> 
               <p>We pride ourselves on our ability to deliver results, making us the go-to firm for high-stakes litigation, corporate law, and bespoke legal solutions.</p>
               <h3>D.C. Denwigwe SAN</h3>
@@ -139,11 +139,12 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
         <div className="container pb-5 mb-5">
           <div className="row g-3">
             {[
-              { title: "The Pillars Of Our Success", text: "Distinguished practitioners with years of experience and success, delivering trusted solutions across diverse industries.", link: "/team", caption: "Meet the Team →",},
+              { title: "The Pillars Of Our Success", text: "Distinguished practitioners with years of experience and success, delivering trusted solutions across diverse industries.", link: "/team", caption: "Meet the Team" },
               { title: "Sectors", text: "From corporate and commercial enterprises to energy, finance, technology, and public services, our team delivers tailored solutions across industries.", icon: "fa-solid fa-industry", cardLink: "/sectors" },
               { title: "Who We Are", text: "Established in the 1980s, the firm has been at the vanguard of Nigerian legal excellence, shaping law practice with a legacy of distinction, trust, and enduring influence.", icon: "fa-solid fa-users" },
               { title: "Proven Success", text: "Our reputation is built on a legacy of securing favorable outcomes. We are dedicated to winning what you deserve while abiding by the rules that govern the profession.", icon: "fa-solid fa-lightbulb" }
             ].map((item, index) => {
+              const delayClass = ['', 'delay-1', 'delay-2', 'delay-3'][index % 4];
               const cardContent = (
                 <div className={`card border-0 shadow-sm p-4 py-5 transition-all hover-lift my-lg-5 ${index === 0 ? "card-bg-image" : "card-bg"}`}>
                   <div className={`card-body p-0 ${index === 0 ? "text-white" : "text-start"}`}>
@@ -152,7 +153,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                     <p className={`card-text ${index === 0 ? "text-white" : "text-muted"}`}>{item.text}</p>
                     {index === 0 && (
                       <Link href={item.link} className="btn btn-link p-0 text-decoration-none fw-bold text-white px-4 py-4">
-                        {item.caption}
+                        {item.caption} <span className="btn-arrow">&rarr;</span>
                       </Link>
                     )}
                   </div>
@@ -160,7 +161,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
               );
 
               return (
-                <div key={index} className="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay={index * 100}>
+                <div key={index} className={`col-md-6 col-lg-3 reveal-up ${delayClass}`.trim()}>
                   {item.cardLink ? (
                     <Link href={item.cardLink} className="text-decoration-none d-block">
                       {cardContent}
@@ -181,7 +182,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       <section className="py-3 uncledodo text-light mx-lg-5">
         <div className="container-fluid">
           <div className="row align-items-center g-5">
-            <div className="col-md-5 position-relative d-none d-lg-block" data-aos="fade-right">
+            <div className="col-md-5 position-relative d-none d-lg-block reveal-left">
               <div className="image-overlay-container h-100">
                 <Image src="/images/uncled4.jpg" alt="Portrait of D.C. Denwigwe SAN" fill className="rounded shadow object-cover" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
                 <div className="image-gradient"></div>
@@ -193,7 +194,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
               </div>
             </div>
 
-            <div className="col-lg-7 px-5 py-5 py-lg-0" data-aos="fade-left">
+            <div className="col-lg-7 px-5 py-5 py-lg-0 reveal-right delay-1">
               <p className="uncled-icon mb-3">OUR AREAS OF LEGAL DOMINANCE</p>
               <h2 className="fs-1 mb-5">Legal Practice Areas</h2>
               <div className="row row-cols-1 row-cols-md-2 g-5">
@@ -238,13 +239,13 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       {caseStudies && caseStudies.length > 0 && (
         <section className="py-5 bg-light">
           <div className="container p-0">
-            <div className="text-center mb-5" data-aos="fade-up">
+            <div className="text-center mb-5 reveal-up">
               <p className="text-golden mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Proven Results</p>
               <h2 className="display-4 fw-bold">Featured Case Studies</h2>
             </div>
             <div className="row g-5">
               {caseStudies.map((cs, index) => (
-                <div key={index} className="col-md-4" data-aos="fade-up" data-aos-delay={index * 100}>
+                <div key={index} className={`col-md-4 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
                   <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all bg-white">
                     <div className="position-relative" style={{ height: '240px' }}>
                       {cs.image ? (
@@ -259,13 +260,13 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                     <div className="card-body p-4">
                       <h3 className="h5 fw-bold mb-3">{cs.title}</h3>
                       <p className="card-text text-muted small line-clamp-3 mb-4">{cs.summary}</p>
-                      <Link href={`/case-studies/${cs.slug}`} className="btn btn-sm btn-outline-primary fw-bold">View Case Study &rarr;</Link>
+                      <Link href={`/case-studies/${cs.slug}`} className="btn btn-sm btn-outline-primary fw-bold">View Case Study <span className="btn-arrow">&rarr;</span></Link>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="text-center mt-5">
+            <div className="text-center mt-5 reveal-up delay-2">
                <Link href="/case-studies" className="btn btn-primary px-5 py-3 fw-bold rounded-pill text-uppercase">View All Case Studies</Link>
             </div>
           </div>
@@ -275,13 +276,13 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       {/* Stories from Legal Frontiers Section (Dynamic from YouTube) */}
       <section className="py-5 bg-white overflow-hidden">
         <div className="container p-0">
-          <div className="text-center mb-5" data-aos="fade-up">
+          <div className="text-center mb-5 reveal-up">
             <p className="uncled-icon mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Legal Education & Insights</p>
             <h2 className="display-4 fw-bold">Stories from Legal Frontiers</h2>
             <p className="text-muted lead mx-auto" style={{ maxWidth: '700px' }}>Deep dives into the Nigerian legal system, exploring high-stakes litigation, legal evolution, and the pursuit of justice.</p>
           </div>
 
-          <div className="position-relative px-lg-5" data-aos="fade-up">
+          <div className="position-relative px-lg-5 reveal-up delay-1">
             <Swiper
               modules={[Navigation, Pagination, Autoplay]}
               spaceBetween={30}
@@ -334,14 +335,14 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       {articles && articles.length > 0 && (
         <section className="py-5 bg-white">
           <div className="container p-0">
-            <div className="text-center mb-5" data-aos="fade-up">
+            <div className="text-center mb-5 reveal-up">
               <p className="text-golden mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Legal Insights</p>
               <h2 className="display-4 fw-bold">Latest Articles</h2>
               <p className="text-muted lead mx-auto" style={{ maxWidth: '700px' }}>Expert analysis and current updates on Nigerian legal developments.</p>
             </div>
             <div className="row g-5">
               {articles.map((article, index) => (
-                <div key={index} className="col-md-4" data-aos="fade-up" data-aos-delay={index * 100}>
+                <div key={index} className={`col-md-4 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
                   <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all bg-light">
                     <div className="position-relative" style={{ height: '240px' }}>
                       {article.coverImage ? (
@@ -356,13 +357,13 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                       </div>
                       <h3 className="h5 fw-bold mb-3">{article.title}</h3>
                       <p className="card-text text-muted small line-clamp-3 mb-4">{article.excerpt}</p>
-                      <Link href={`/articles/${article.slug}`} className="btn btn-sm btn-outline-primary fw-bold">Read Article &rarr;</Link>
+                      <Link href={`/articles/${article.slug}`} className="btn btn-sm btn-outline-primary fw-bold">Read Article <span className="btn-arrow">&rarr;</span></Link>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="text-center mt-5">
+            <div className="text-center mt-5 reveal-up delay-2">
               <Link href="/articles" className="btn btn-primary px-5 py-3 fw-bold rounded-pill text-uppercase">View All Articles</Link>
             </div>
           </div>
@@ -372,7 +373,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
       {/* Featured Team Players Section */}
       <section className="py-5 bg-light">
         <div className="container p-0">
-          <div className="text-center mb-5" data-aos="fade-up">
+          <div className="text-center mb-5 reveal-up">
             <p className="uncled-icon mb-3 text-uppercase fw-bold" style={{ letterSpacing: '2px' }}>Excellence in Advocacy</p>
             <h2 className="display-4 fw-bold">Featured Team Players</h2>
             <p className="text-muted lead mx-auto" style={{ maxWidth: '700px' }}>Meet our seasoned legal professionals dedicated to precision, competence, and devotion.</p>
@@ -380,7 +381,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
 
           <div className="row g-4 justify-content-center">
             {featuredLawyers.map((lawyer, index) => (
-              <div className="col-lg-4 col-md-6" key={lawyer._id || index} data-aos="fade-up" data-aos-delay={index * 100}>
+              <div className={`col-lg-4 col-md-6 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()} key={lawyer._id || index}>
                 <div className="card border-0 shadow-sm h-100 overflow-hidden hover-lift transition-all">
                   <div className="position-relative" style={{ height: '350px' }}>
                     {lawyer.photo ? (
@@ -412,7 +413,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
             ))}
           </div>
 
-          <div className="text-center mt-5" data-aos="fade-up">
+          <div className="text-center mt-5 reveal-up delay-2">
             <Link href="/team" className="btn btn-outline-primary px-5 py-3 fw-bold rounded-pill text-uppercase">
               Explore Our Full Team
             </Link>
@@ -427,8 +428,8 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
           backgroundSize: '20px 20px'
         }}></div>
         <div className="container position-relative z-index-1 py-4">
-          <h2 className="display-5 fw-bold mb-4" data-aos="fade-up">Legal Guidance When it Matters Most</h2>
-          <div data-aos="fade-up" data-aos-delay="200">
+          <h2 className="display-5 fw-bold mb-4 reveal-up">Legal Guidance When it Matters Most</h2>
+          <div className="reveal-up delay-1">
             <Link href="/contact" className="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg text-uppercase hover-scale transition-all">
               Get Started Now
             </Link>

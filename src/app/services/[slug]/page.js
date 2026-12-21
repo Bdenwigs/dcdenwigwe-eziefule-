@@ -195,16 +195,16 @@ export default async function ServiceDetailPage({ params }) {
       )}
       {/* High-Impact Hero - Optimized for Wide Screens */}
       <header className="subpage-header services position-relative d-flex align-items-center overflow-hidden" style={{ minHeight: '75vh' }}>
-        <div className="container position-relative z-index-2 pb-5" data-aos="fade-right">
+        <div className="container position-relative z-index-2 pb-5">
           <div className="row">
             <div className="col-xl-8 col-lg-10">
-              <div className="mb-4 pt-5 mt-5">
+              <div className="mb-4 pt-5 mt-5 hero-reveal">
                 <span className="badge px-4 py-2 text-uppercase fw-bold mb-1 tracking-widest" style={{ backgroundColor: '#996515', fontSize: '0.8rem' }}>
                   Specialized Legal Practice
                 </span>
               </div>
-              <h1 className="display-1 fw-bold mb-4 text-shadow" style={{ fontFamily: 'Tahoma, sans-serif' }}>{area.title}</h1>
-              <p className="lead fs-3 opacity-90 text-white pb-lg-3" style={{ maxWidth: '800px', lineHeight: '1.4' }}>
+              <h1 className="display-1 fw-bold mb-4 text-shadow hero-reveal hero-delay-1" style={{ fontFamily: 'Tahoma, sans-serif' }}>{area.title}</h1>
+              <p className="lead fs-3 opacity-90 text-white pb-lg-3 hero-reveal hero-delay-2" style={{ maxWidth: '800px', lineHeight: '1.4' }}>
                 Delivering strategic excellence and authoritative representation in {area.title.toLowerCase()} across Nigeria.
               </p>
             </div>
@@ -214,9 +214,9 @@ export default async function ServiceDetailPage({ params }) {
 
       {/* Section 1: Overview & Expertise Grid - Split Layout on Large Screens */}
       <section className="py-5 py-lg-10">
-        <div className="container" data-aos="fade-up">
+        <div className="container">
           <div className="row g-5 g-xl-10 align-items-start">
-            <div className="col-lg-7">
+            <div className="col-lg-7 reveal-left">
               <p className="text-golden fw-bold text-uppercase mb-4 tracking-widest">Deep-Dive Analysis</p>
               <h2 className="display-3 fw-bold mb-5">Professional Scope</h2>
               <div className="service-prose">
@@ -228,7 +228,7 @@ export default async function ServiceDetailPage({ params }) {
               </div>
             </div>
             <div className="col-lg-5 sticky-lg-top" style={{ top: '120px' }}>
-              <div className="bg-light p-4 p-xl-5 rounded-4 shadow-sm border-top border-5 border-golden">
+              <div className="bg-light p-4 p-xl-5 rounded-4 shadow-sm border-top border-5 border-golden reveal-right delay-1">
                 <h2 className="display-6 fw-bold mb-4 text-dark">Strategic Edge</h2>
                 <p className="text-muted fs-5 mb-5">Our firm provides a distinct advantage through our unique combination of heritage and innovation.</p>
                 <ul className="list-unstyled mb-0">
@@ -256,8 +256,8 @@ export default async function ServiceDetailPage({ params }) {
 
       {/* Section 2: Engagement Flow - Large Screen Optimization */}
       <section className="py-5 py-lg-10 bg-light">
-        <div className="container" data-aos="fade-up">
-          <div className="row justify-content-center text-center mb-5">
+        <div className="container">
+          <div className="row justify-content-center text-center mb-5 reveal-up">
             <div className="col-xl-8">
               <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">Our Methodology</p>
               <h2 className="display-4 fw-bold">The Engagement Framework</h2>
@@ -273,7 +273,7 @@ export default async function ServiceDetailPage({ params }) {
               { step: '03', title: 'Execution & Advocacy', text: 'Assertive implementation of the strategy through litigation, negotiation, or advisory channels.' },
               { step: '04', title: 'Review & Resolution', text: 'Continuous monitoring and refinement to ensure the final outcome meets our standards of excellence.' }
             ].map((item, i) => (
-              <div key={i} className="col-xl-3 col-md-6">
+              <div key={i} className={`col-xl-3 col-md-6 reveal-up ${['', 'delay-1', 'delay-2', 'delay-3'][i % 4]}`.trim()}>
                 <div className="p-4 p-xl-5 bg-white rounded-4 shadow-sm h-100 transition-all hover-lift-lg border-bottom border-5 border-transparent hover-border-golden">
                   <span className="display-2 fw-bold text-light mb-4 d-block" style={{ color: '#e9ecef !important' }}>{item.step}</span>
                   <h3 className="h4 fw-bold mb-3">{item.title}</h3>
@@ -288,8 +288,8 @@ export default async function ServiceDetailPage({ params }) {
       {/* Section 3: Specialized Team - Responsive Grid */}
       {area.team && area.team.length > 0 && (
         <section className="py-5 py-lg-10">
-          <div className="container" data-aos="fade-up">
-            <div className=" align-items-center text-center mb-5 g-4">
+          <div className="container">
+            <div className=" align-items-center text-center mb-5 g-4 reveal-up">
               <div className="mb-4 mb-lg-0">
                 <p className="text-primary text-uppercase fw-bold mb-3 tracking-widest" style={{ color: '#996515 !important' }}>Our Specialists</p>
                 <h2 className="display-4 fw-bold mb-0">Legal Professionals</h2>
@@ -301,7 +301,7 @@ export default async function ServiceDetailPage({ params }) {
 
             <div className="row g-4 g-xl-5">
               {area.team.map((member, index) => (
-                <div key={index} className="col-xl-4 col-md-6" data-aos="fade-up" data-aos-delay={(index % 3) * 100}>
+                <div key={index} className={`col-xl-4 col-md-6 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
                   <Link href={`/team/${member.slug}`} className="text-decoration-none group d-block h-100">
                     <div className="card border-0 shadow-sm h-100 overflow-hidden hover-lift transition-all bg-light rounded-4">
                       <div className="position-relative" style={{ height: '400px' }}>
@@ -337,8 +337,8 @@ export default async function ServiceDetailPage({ params }) {
       {/* Section 4: Related Case Studies */}
       {area.relatedCaseStudies && area.relatedCaseStudies.length > 0 && (
         <section className="py-5 py-lg-10 bg-light">
-          <div className="container" data-aos="fade-up">
-            <div className="text-center mb-5">
+          <div className="container">
+            <div className="text-center mb-5 reveal-up">
               <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">Proven Results</p>
               <h2 className="display-4 fw-bold mb-0">Related Case Studies</h2>
               <div className="mx-auto mt-4 mb-4" style={{ width: '80px', height: '4px', backgroundColor: '#996515' }}></div>
@@ -347,7 +347,7 @@ export default async function ServiceDetailPage({ params }) {
 
             <div className="row g-4 g-xl-5 justify-content-center">
               {area.relatedCaseStudies.map((cs, index) => (
-                <div key={cs.slug || index} className="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay={(index % 3) * 100}>
+                <div key={cs.slug || index} className={`col-md-6 col-lg-4 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
                   <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all bg-white rounded-4">
                     <div className="position-relative" style={{ height: '240px' }}>
                       {cs.image ? (
@@ -367,7 +367,7 @@ export default async function ServiceDetailPage({ params }) {
                         <p className="card-text text-muted small line-clamp-3 mb-4">{cs.summary}</p>
                       )}
                       <Link href={`/case-studies/${cs.slug}`} className="btn btn-sm btn-outline-primary fw-bold mt-auto align-self-start">
-                        View Case Study &rarr;
+                        View Case Study <span className="btn-arrow">&rarr;</span>
                       </Link>
                     </div>
                   </div>
@@ -381,8 +381,8 @@ export default async function ServiceDetailPage({ params }) {
       {/* Section 5: Frequently Asked Questions */}
       {faqs.length > 0 && (
         <section className="py-5 py-lg-10 bg-white">
-          <div className="container" data-aos="fade-up">
-            <div className="row justify-content-center text-center mb-5">
+          <div className="container">
+            <div className="row justify-content-center text-center mb-5 reveal-up">
               <div className="col-xl-8">
                 <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">Legal Guidance</p>
                 <h2 className="display-4 fw-bold">Frequently Asked Questions</h2>
@@ -390,7 +390,7 @@ export default async function ServiceDetailPage({ params }) {
               </div>
             </div>
 
-            <div className="row justify-content-center">
+            <div className="row justify-content-center reveal-up delay-1">
               <div className="col-lg-9">
                 <div className="accordion" id="practiceAreaFaqAccordion">
                   {faqs.map((faq, index) => {
@@ -439,11 +439,11 @@ export default async function ServiceDetailPage({ params }) {
         <div className="container position-relative z-index-1 py-5">
           <div className="row justify-content-center">
             <div className="col-xl-8 col-lg-10">
-              <h2 className="display-3 fw-bold mb-4" data-aos="fade-up">Establish Your Legal Foundation Today</h2>
-              <p className="lead mb-5 fs-3 opacity-75" data-aos="fade-up" data-aos-delay="100">
+              <h2 className="display-3 fw-bold mb-4 reveal-up">Establish Your Legal Foundation Today</h2>
+              <p className="lead mb-5 fs-3 opacity-75 reveal-up delay-1">
                 Contact our {area.title.toLowerCase()} specialists for an authoritative assessment of your legal position.
               </p>
-              <div data-aos="fade-up" data-aos-delay="200">
+              <div className="reveal-up delay-2">
                 <Link href="/contact" className="btn btn-primary btn-lg px-5 py-4 fw-bold rounded-pill shadow-lg text-uppercase tracking-widest hover-scale transition-all">
                   Book a Consultation
                 </Link>

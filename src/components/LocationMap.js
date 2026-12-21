@@ -13,14 +13,14 @@ export default function LocationMap() {
   return (
     <section className="py-5 bg-white">
       <div className="container-fluid p-0">
-        <div className="text-center mb-5" data-aos="fade-up">
+        <div className="text-center mb-5 reveal-up">
           <p className="fw-bold text-uppercase mb-2" style={{ letterSpacing: '2px', color: '#996515' }}>Visit Our Chambers</p>
           <h2 className="display-5 fw-bold" style={{ fontFamily: 'Tahoma, sans-serif' }}>Our Location</h2>
           <div className="mx-auto mt-3" style={{ width: '60px', height: '3px', backgroundColor: '#996515' }}></div>
           <p className="mt-4 text-muted">{address}</p>
         </div>
         
-        <div className="ratio ratio-21x9 shadow-sm overflow-hidden" data-aos="zoom-in" style={{ minHeight: '450px' }}>
+        <div className="ratio ratio-21x9 shadow-sm overflow-hidden reveal-scale delay-1" style={{ minHeight: '450px' }}>
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.565814041724!2d7.030588674514332!3d5.482650034373678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104259074092b70f%3A0xe54336c1a8e10d21!2s34%20Works%20Rd%2C%20Owerri%20460211%2C%20Owerri!5e0!3m2!1sen!2sng!4v1717753140512!5m2!1sen!2sng"
             width="100%"

@@ -19,16 +19,16 @@ export default function CaseStudiesClient({ initialCaseStudies }) {
 
   return (
     <main>
-      <header className="subpage-header case" data-aos="fade-down">
+      <header className="subpage-header case">
         <div className="container p-0">
-          <h1 className='display-2 mb-4 text-shadow fw-bold'>Case Studies</h1>
-          <p className="lead fw-normal opacity-100 fs-4 mb-0" style={{ color: '#ccb68e' }}>Explore how we&apos;ve delivered impactful legal results for our clients.</p>
+          <h1 className='display-2 mb-4 text-shadow fw-bold hero-reveal'>Case Studies</h1>
+          <p className="lead fw-normal opacity-100 fs-4 mb-0 hero-reveal hero-delay-1" style={{ color: '#ccb68e' }}>Explore how we&apos;ve delivered impactful legal results for our clients.</p>
         </div>
       </header>
 
-      <section className="container p-0 py-5" data-aos="fade-up">
+      <section className="container p-0 py-5">
         {/* Filters and Search */}
-        <div className="row g-3 mb-5 bg-white p-4 rounded shadow-sm border mx-0">
+        <div className="row g-3 mb-5 bg-white p-4 rounded shadow-sm border mx-0 reveal-up">
           <div className="col-md-8">
             <label className="form-label fw-bold small text-uppercase">Search</label>
             <input 
@@ -51,7 +51,7 @@ export default function CaseStudiesClient({ initialCaseStudies }) {
         <div className="row g-5">
           {filteredCaseStudies.length > 0 ? (
             filteredCaseStudies.map((cs, index) => (
-              <div key={index} className="col-md-6">
+              <div key={cs.slug || index} className={`col-md-6 reveal-up ${index % 2 === 1 ? 'delay-1' : ''}`.trim()}>
                 <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all">
                   <div className="position-relative" style={{ height: '300px' }}>
                     {cs.image ? (
@@ -65,7 +65,7 @@ export default function CaseStudiesClient({ initialCaseStudies }) {
                   </div>
                   <div className="card-body p-5">
                     <h2 className="h4 fw-bold mb-4">{cs.title}</h2>
-                    <Link href={`/case-studies/${cs.slug}`} className="btn btn-sm btn-outline-primary fw-bold px-4">View Case Study &rarr;</Link>
+                    <Link href={`/case-studies/${cs.slug}`} className="btn btn-sm btn-outline-primary fw-bold px-4">View Case Study <span className="btn-arrow">&rarr;</span></Link>
                   </div>
                 </div>
               </div>

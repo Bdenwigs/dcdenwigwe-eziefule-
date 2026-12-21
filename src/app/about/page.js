@@ -30,12 +30,12 @@ export default function AboutPage() {
     <main>
       
       {/* Header Section */}
-      <header className="subpage-header about" data-aos="fade-down">
+      <header className="subpage-header about">
         <div className="container p-0">
-          <h1 className="display-3 fw-bold mb-3" style={{ fontFamily: 'Tahoma, sans-serif' }}>
+          <h1 className="display-3 fw-bold mb-3 hero-reveal" style={{ fontFamily: 'Tahoma, sans-serif' }}>
             ABOUT US
           </h1>
-          <p className="lead fw-normal opacity-100 fs-4 mb-0" style={{ color: '#ccb68e' }}>
+          <p className="lead fw-normal opacity-100 fs-4 mb-0 hero-reveal hero-delay-1" style={{ color: '#ccb68e' }}>
             Professional legal solutions with integrity, excellence, and trust.
           </p>
         </div>
@@ -43,8 +43,8 @@ export default function AboutPage() {
       
       {/* Firm Overview Section */}
       <section className="py-5 bg-white">
-        <div className="container p-0 py-lg-4" data-aos="fade-up">
-          <div className="row mb-5">
+        <div className="container p-0 py-lg-4">
+          <div className="row mb-5 reveal-up">
             <div className="">
               <h2 className="fw-bold mb-4" style={{ fontFamily: 'Tahoma, sans-serif' }}>Dedicated, Devoted, & Loyal Service Delivery</h2>
               <p className="lead text-muted fs-5 lh-lg">
@@ -60,7 +60,7 @@ export default function AboutPage() {
           
           {/* Vision & Mission Section */}
           <div className="row g-5 align-items-stretch">
-            <div className="col-lg-6" data-aos="fade-right">
+            <div className="col-lg-6 reveal-left">
               <div className="card h-100 border-0 bg-light p-4 p-xl-5 rounded-4 shadow-sm transition-all hover-lift">
                 <div className="d-flex align-items-center mb-4">
                   <div className="rounded-circle d-flex align-items-center justify-content-center me-3" style={{ width: '60px', height: '60px', minWidth: '60px', backgroundColor: '#ccb68e' }}>
@@ -74,7 +74,7 @@ export default function AboutPage() {
               </div>
             </div>
             
-            <div className="col-lg-6" data-aos="fade-left">
+            <div className="col-lg-6 reveal-right delay-1">
               <div className="card h-100 border-0 bg-light p-4 p-xl-5 rounded-4 shadow-sm transition-all hover-lift">
                 <div className="d-flex align-items-center mb-4">
                   <div className="rounded-circle d-flex align-items-center justify-content-center me-3" style={{ width: '60px', height: '60px', minWidth: '60px', backgroundColor: '#ccb68e' }}>
@@ -93,7 +93,7 @@ export default function AboutPage() {
 
       {/* Founder's Words Section */}
       <section className="py-5" style={{ backgroundColor: '#fcfcfc' }}>
-        <div className="container p-0 py-lg-5" data-aos="zoom-in">
+        <div className="container p-0 py-lg-5 reveal-scale">
           <div className="bg-white p-5 rounded-4 shadow-lg border-start border-5 position-relative overflow-hidden" style={{ borderLeftColor: '#ccb68e !important' }}>
             <i className="fa-solid fa-quote-right position-absolute top-0 end-0 opacity-10 m-4" style={{ fontSize: '4rem' }}></i>
             <div className="position-relative z-index-1">
@@ -131,8 +131,8 @@ export default function AboutPage() {
 
       {/* Awards & Recognition Section */}
       <section className="py-5 bg-white">
-        <div className="container p-0 py-lg-5" data-aos="fade-up">
-          <div className="text-center mb-5">
+        <div className="container p-0 py-lg-5">
+          <div className="text-center mb-5 reveal-up">
             <p className="fw-bold text-uppercase mb-2" style={{ letterSpacing: '2px', color: '#ccb68e' }}>Recognition</p>
             <h2 className="display-5 fw-bold" style={{ fontFamily: 'Tahoma, sans-serif' }}>Awards & Recognition</h2>
             <div className="mx-auto mt-3" style={{ width: '60px', height: '3px', backgroundColor: '#ccb68e' }}></div>
@@ -140,7 +140,7 @@ export default function AboutPage() {
           
           <div className="row g-4 justify-content-center">
             {awards.map((award, index) => (
-              <div key={index} className="col-lg-3 col-md-6 text-center">
+              <div key={index} className={`col-lg-3 col-md-6 text-center reveal-up ${['', 'delay-1', 'delay-2', 'delay-3'][index % 4]}`.trim()}>
                 <div className="p-4 h-100 transition-all hover-lift">
                   <div className="bg-light rounded-4 p-4 mb-4 shadow-sm border border-transparent h-100 award-card">
                     <i className={`fa-solid ${award.icon} display-4 mb-3`} style={{ color: '#ccb68e' }}></i>
@@ -161,9 +161,9 @@ export default function AboutPage() {
           backgroundSize: '20px 20px'
         }}></div>
         <div className="container position-relative z-index-1 py-4">
-          <h2 className="display-5 fw-bold mb-4">Need Expert Legal Guidance?</h2>
-          <p className="lead mb-5 opacity-75">Connect with our team of professionals for precision, competence and devotion.</p>
-          <div data-aos="fade-up" data-aos-delay="200">
+          <h2 className="display-5 fw-bold mb-4 reveal-up">Need Expert Legal Guidance?</h2>
+          <p className="lead mb-5 opacity-75 reveal-up delay-1">Connect with our team of professionals for precision, competence and devotion.</p>
+          <div className="reveal-up delay-2">
             <Link href="/contact" className="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg text-uppercase">
               Contact Us Today
             </Link>

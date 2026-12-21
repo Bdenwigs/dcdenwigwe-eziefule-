@@ -77,16 +77,16 @@ export default async function LawyerProfilePage({ params }) {
     <main>
       <header className="subpage-header team">
         <div className="container p-0">
-          <Link href="/team" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary">&larr; Back to Team</Link>
-          <h1 className="display-4 fw-bold">{lawyer.name}</h1>
-          <p className="lead opacity-75">{lawyer.position}</p>
+          <Link href="/team" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary hero-reveal">&larr; Back to Team</Link>
+          <h1 className="display-4 fw-bold hero-reveal hero-delay-1">{lawyer.name}</h1>
+          <p className="lead opacity-75 hero-reveal hero-delay-2">{lawyer.position}</p>
         </div>
       </header>
 
       <section className="container p-0 py-5">
         <div className="row g-5">
           {/* Left Column: Image and Basic Info */}
-          <div className="col-lg-4">
+          <div className="col-lg-4 reveal-left">
             <div className="card border-0 shadow-sm overflow-hidden mb-4">
               <div className="position-relative" style={{ height: '450px' }}>
                 {lawyer.photo ? (
@@ -125,7 +125,7 @@ export default async function LawyerProfilePage({ params }) {
           </div>
 
           {/* Right Column: Bio and Details */}
-          <div className="col-lg-8">
+          <div className="col-lg-8 reveal-right delay-1">
             <div className="bg-white p-5 rounded shadow-sm border h-100">
               {lawyer.bio && (
                 <div className="mb-5">

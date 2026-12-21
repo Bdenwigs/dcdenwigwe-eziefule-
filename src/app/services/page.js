@@ -42,11 +42,11 @@ export default async function ServicesPage() {
     <main className="bg-light">
       {/* Impactful Responsive Hero */}
       <header className="subpage-header services position-relative d-flex align-items-start justify-content-start text-start overflow-hidden" style={{ minHeight: '70vh' }}>
-        <div className="container position-relative z-index-2 py-5" data-aos="zoom-out">
+        <div className="container position-relative z-index-2 py-5">
           <div className="row justify-content-center pt-5 mt-md-5">
             <div className="pb-3 mt-5 pt-lg-5">
-              <h1 className="display-1 fw-bold mb-4 text-shadow mt-5 pt-5" style={{ fontFamily: 'Tahoma, sans-serif' }}>Our Services</h1>
-              <p className="lead opacity-90 text-white shadow-sm" style={{ maxWidth: '800px' }}>
+              <h1 className="display-1 fw-bold mb-4 text-shadow mt-5 pt-5 hero-reveal" style={{ fontFamily: 'Tahoma, sans-serif' }}>Our Services</h1>
+              <p className="lead opacity-90 text-white shadow-sm hero-reveal hero-delay-1" style={{ maxWidth: '800px' }}>
                 Delivering tailored, precision-driven legal solutions to navigate Nigeria’s complex regulatory and judicial landscape.
               </p>
             </div>
@@ -56,9 +56,9 @@ export default async function ServicesPage() {
 
       {/* Intro Section with Visual Variety */}
       <section className="py-5 bg-white">
-        <div className="container py-lg-5" data-aos="fade-up">
+        <div className="container py-lg-5">
           <div className="row align-items-center g-5">
-            <div className="col-lg-6">
+            <div className="col-lg-6 reveal-left">
               <h2 className="display-4 fw-bold mb-4" style={{ color: '#212529' }}>Authoritative Counsel for Every Sector</h2>
               <p className="lead text-muted fs-4 mb-4">
                 At D. C. Denwigwe SAN and Associates, we combine decades of experience with a forward-thinking approach to protect your interests.
@@ -67,7 +67,7 @@ export default async function ServicesPage() {
                 Our multi-disciplinary team is structured to provide high-stakes advocacy and strategic advisory services. We do not just solve legal problems; we provide the foundation for your long-term success and stability.
               </p>
             </div>
-            <div className="col-lg-6">
+            <div className="col-lg-6 reveal-right delay-1">
               <div className="row g-4">
                 {[
                   { icon: 'fa-building-shield', title: 'Corporate Protection' },
@@ -91,7 +91,7 @@ export default async function ServicesPage() {
       {/* Grid Section Optimized for Large Screens */}
       <section className="py-5">
         <div className="container py-lg-5">
-          <div className="text-center mb-5" data-aos="fade-up">
+          <div className="text-center mb-5 reveal-up">
             <h2 className="display-5 fw-bold text-dark">Explore Our Practice Areas</h2>
             <div className="mx-auto mt-3" style={{ width: '80px', height: '4px', backgroundColor: '#996515' }}></div>
           </div>
@@ -99,7 +99,7 @@ export default async function ServicesPage() {
           <div className="row g-4 g-xl-5 justify-content-center">
             {practiceAreas && practiceAreas.length > 0 ? (
               practiceAreas.map((area, index) => (
-                <div key={index} className="col-xl-4 col-md-6" data-aos="fade-up" data-aos-delay={(index % 3) * 100}>
+                <div key={index} className={`col-xl-4 col-md-6 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
                   <Link href={`/services/${area.slug}`} className="text-decoration-none group d-block h-100">
                     <div className="card h-100 shadow-sm border-0 bg-white overflow-hidden transition-all hover-lift-lg service-card-fancy">
                       <div className="card-body p-4 p-xl-5 position-relative">
@@ -143,9 +143,9 @@ export default async function ServicesPage() {
         <div className="container position-relative z-index-1 py-5">
           <div className="row justify-content-center">
             <div className="col-lg-8">
-              <h2 className="display-4 fw-bold mb-4">Dedicated, Devoted, & Loyal</h2>
-              <p className="lead mb-5 fs-4 opacity-75">Your journey to justice and legal stability begins with a single conversation. Our experts are standing by.</p>
-              <div data-aos="fade-up">
+              <h2 className="display-4 fw-bold mb-4 reveal-up">Dedicated, Devoted, & Loyal</h2>
+              <p className="lead mb-5 fs-4 opacity-75 reveal-up delay-1">Your journey to justice and legal stability begins with a single conversation. Our experts are standing by.</p>
+              <div className="reveal-up delay-2">
                 <Link href="/contact" className="btn btn-primary btn-lg px-5 py-4 fw-bold rounded-pill shadow-lg text-uppercase tracking-wider hover-scale transition-all">
                   Connect With A Lawyer
                 </Link>
