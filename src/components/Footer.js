@@ -22,11 +22,10 @@ export default function Footer() {
               <Image 
                 src="/images/logoeziefule.png" 
                 alt="SAN & Associates Logo" 
-                width={400} 
-                height={120} 
+                width={489} 
+                height={117} 
                 priority
                 className="logo-main"
-                style={{ width: 'auto', height: '110px' }}
               />
             </Link>
 

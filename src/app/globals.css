@@ -223,29 +223,28 @@ html.aos-init [data-aos].aos-animate {
 a { text-decoration: none; color: inherit; }
 
 .logo-img {
-  max-width: 250px;
-  width: auto;
+  width: 230px;
+  max-width: 100%;
   height: auto;
 }
 
 @media (max-width: 576px) {
   .logo-img {
-    max-width: 150px;
-    width: auto;
+    width: 185px;
+    max-width: 100%;
     height: auto;
   }
 }
 
 .logo-main {
+  width: 100%;
   max-width: 400px;
-  width: auto;
   height: auto;
 }
 
 @media (max-width: 576px) {
   .logo-main {
-    max-width: 180px;
-    width: auto;
+    max-width: 260px;
     height: auto;
   }
 }

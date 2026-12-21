@@ -34,15 +34,14 @@ export default function Navbar() {
       style={{ zIndex: 1100, transition: '0.6s ease-in-out' }}
     >
       <div className="container p-0">
-        <Link href="/" className="navbar-brand d-flex align-items-center p-0">
+        <Link href="/" className="navbar-brand d-flex align-items-center p-0 me-2" style={{ maxWidth: 'calc(100% - 64px)' }}>
           <Image 
             src="/images/logoeziefule.png" 
             alt="SAN & Associates Logo" 
-            width={200} 
-            height={55} 
+            width={489} 
+            height={117} 
             priority
             className={`logo-img ${scrolled || isOpen ? 'filter-black' : ''}`}
-            style={{ width: 'auto', height: '55px' }}
           />
         </Link>
         
