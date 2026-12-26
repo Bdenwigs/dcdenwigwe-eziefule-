@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { sectors, getSectorBySlug } from '@/data/sectors';
+import { AREA_SERVED_HUBS, buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/structuredData';
 
 const SITE_URL = 'https://www.dcdenwigwe.com';
 const OG_IMAGE = '/images/sectors.avif';
@@ -69,17 +70,14 @@ export default async function SectorDetailPage({ params }) {
     url: pageUrl,
     description: sector.seoDescription,
     image: `${SITE_URL}${OG_IMAGE}`,
-    areaServed: {
-      '@type': 'Country',
-      name: 'Nigeria',
-    },
+    areaServed: AREA_SERVED_HUBS,
     provider: {
       '@type': 'LegalService',
       name: 'D. C. Denwigwe SAN and Associates',
       alternateName: 'Eziefule Chambers',
       url: SITE_URL,
       telephone: ['+234 702 666 3957', '+234 803 325 3970'],
-      email: 'contact@dcdenwigwe.com',
+      email: 'denwigweowerri@gmail.com',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'No. 34 Works Road (Beside Madonna Model Schools, via Bala Junction)',
@@ -110,18 +108,30 @@ export default async function SectorDetailPage({ params }) {
 
   const whyChooseIcons = ['fa-award', 'fa-gavel', 'fa-landmark'];
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Sectors', path: '/sectors' },
+    { name: sector.title, path: `/sectors/${slug}` },
+  ]);
+
   return (
     <main className="bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(legalServiceJsonLd).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(legalServiceJsonLd),
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(faqJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
         }}
       />
 

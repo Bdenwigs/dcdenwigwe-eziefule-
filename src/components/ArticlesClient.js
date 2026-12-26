@@ -73,7 +73,7 @@ export default function ArticlesClient({ initialArticles }) {
                 <article className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all">
                   <div className="position-relative" style={{ height: '200px' }}>
                     {article.coverImage ? (
-                      <Image src={urlFor(article.coverImage).url()} alt={article.title} fill className="object-cover" />
+                      <Image src={urlFor(article.coverImage).url()} alt={article.title} fill sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw" className="object-cover" />
                     ) : (
                       <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white">No Image</div>
                     )}

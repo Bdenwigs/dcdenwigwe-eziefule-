@@ -13,9 +13,22 @@ import FaqSection, {
 } from '@/components/FaqSection';
 import { sanityClient, urlFor } from '@/lib/sanity.client';
 import { caseStudyBySlugQuery } from '@/lib/sanity.queries';
+import { buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/structuredData';
 
 const SITE_URL = 'https://www.dcdenwigwe.com';
 const OG_IMAGE = '/images/case.jpg';
+
+export async function generateStaticParams() {
+  try {
+    const studies = await sanityClient.fetch(
+      `*[_type == "caseStudy" && defined(slug.current)]{ "slug": slug.current }`
+    );
+    return (studies || []).filter((study) => study?.slug).map((study) => ({ slug: study.slug }));
+  } catch (error) {
+    console.error('Error generating static params for case studies:', error);
+    return [];
+  }
+}
 
 const getCaseStudyBySlug = cache(async (slug) => {
   try {
@@ -105,6 +118,8 @@ export default async function CaseStudyPage({ params }) {
     '@type': 'Article',
     headline: seoTitle || cs.title,
     description: caseStudyDescription,
+    inLanguage: 'en-NG',
+    isAccessibleForFree: true,
     image: [jsonLdImage],
     datePublished: cs.publishDate || cs._createdAt,
     dateModified: cs._updatedAt || cs.publishDate || cs._createdAt,
@@ -114,10 +129,12 @@ export default async function CaseStudyPage({ params }) {
     author: {
       '@type': 'Organization',
       name: 'D. C. Denwigwe SAN and Associates',
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'LegalService',
       name: 'D. C. Denwigwe SAN and Associates',
+      url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/images/logoeziefule.png`,
@@ -131,20 +148,31 @@ export default async function CaseStudyPage({ params }) {
 
   const faqs = getValidFaqs(cs.faqs);
   const faqJsonLd = buildFaqJsonLd(faqs);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Case Studies', path: '/case-studies' },
+    { name: cs.title, path: `/case-studies/${slug}` },
+  ]);
 
   return (
     <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(caseStudyJsonLd).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(caseStudyJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
         }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+            __html: serializeJsonLd(faqJsonLd),
           }}
         />
       )}
@@ -161,7 +189,7 @@ export default async function CaseStudyPage({ params }) {
           <div className="col-12">
             {cs.image && (
               <div className="position-relative mb-5 rounded shadow-sm overflow-hidden reveal-scale" style={{ height: '400px' }}>
-                <Image src={urlFor(cs.image).url()} alt={cs.title} fill className="object-cover" />
+                <Image src={urlFor(cs.image).url()} alt={cs.title} fill sizes="(max-width: 1600px) 100vw, 1552px" priority className="object-cover" />
               </div>
             )}
 

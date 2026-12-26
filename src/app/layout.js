@@ -16,20 +16,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import { AREA_SERVED_HUBS } from "@/lib/structuredData";
+
 const SITE_URL = "https://www.dcdenwigwe.com";
 
 const legalServiceJsonLd = {
   "@context": "https://schema.org",
-  "@type": "LegalService",
+  "@type": ["LegalService", "Attorney"],
   name: "D. C. Denwigwe SAN and Associates",
   alternateName: "Eziefule Chambers",
   url: SITE_URL,
   logo: `${SITE_URL}/images/logoeziefule.png`,
   image: `${SITE_URL}/images/logoeziefule.png`,
   description:
-    "Professional Legal services by D. C. DENWIGWE SAN AND ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
-  telephone: ["+234 702 666 3957", "+234 803 325 3970"],
-  email: "contact@dcdenwigwe.com",
+    "Premier Nigerian law firm led by Senior Advocate of Nigeria Donald C. Denwigwe, SAN, providing litigation, corporate, and legal advisory services across Owerri, Port Harcourt, Lagos, and Abuja.",
+  telephone: ["+2347026663957", "+2348033253970"],
+  email: "denwigweowerri@gmail.com",
   address: {
     "@type": "PostalAddress",
     streetAddress: "No. 34 Works Road (Beside Madonna Model Schools, via Bala Junction)",
@@ -37,40 +39,52 @@ const legalServiceJsonLd = {
     addressRegion: "Imo State",
     addressCountry: "NG",
   },
-  areaServed: {
-    "@type": "Country",
-    name: "Nigeria",
-  },
+  areaServed: AREA_SERVED_HUBS,
+  knowsAbout: [
+    "Election Petitions",
+    "Supreme Court and Appellate Litigation",
+    "Civil and Commercial Litigation",
+    "Corporate and Commercial Law",
+    "Constitutional and Administrative Law",
+    "Banking and Finance Law",
+    "Real Estate and Property Law",
+    "Oil, Gas and Energy Law",
+    "Alternative Dispute Resolution",
+  ],
   founder: {
     "@type": "Person",
-    name: "D.C. Denwigwe SAN",
+    name: "Donald C. Denwigwe, SAN",
     jobTitle: "Principal Partner",
+    honorificSuffix: "SAN",
+    url: `${SITE_URL}/team/denwigwe-donald-c-san`,
   },
   sameAs: [
+    "https://www.linkedin.com/company/d-c-denwigwe-san-associates",
+    "https://www.instagram.com/dcdenwigwe_law/",
     "https://youtube.com/@d.c.denwigwesanassociates?si=ODqmBAQxGVd47sG4",
   ],
 };
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "D. C. DENWIGWE SAN AND ASSOCIATES | Legal Excellence in Nigeria",
-  description: "Professional Legal services by D. C. DENWIGWE SAN AND ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+  title: "D. C. Denwigwe SAN & Associates | Law Firm in Owerri, Port Harcourt, Lagos & Abuja",
+  description: "D. C. Denwigwe SAN and Associates is a premier Nigerian law firm led by Senior Advocate of Nigeria Donald C. Denwigwe, SAN, serving clients across Owerri, Port Harcourt, Lagos, Abuja, and nationwide.",
   keywords: "D. C. DENWIGWE SAN AND ASSOCIATES, DENWIGWE, law firm Nigeria, criminal defense lawyer Nigeria, family law attorney Port Harcourt, corporate law firm Nigeria, best lawyers in Rivers State, DENWIGWE SAN AND ASSOCIATES, Legal services Nigeria, Attorney Port Harcourt, Corporate lawyer Lagos, Litigation lawyer Abuja",
-  authors: [{ name: "D. C. DENWIGWE SAN AND ASSOCIATES" }],
-  creator: "D. C. DENWIGWE SAN AND ASSOCIATES",
-  publisher: "D. C. DENWIGWE SAN AND ASSOCIATES",
+  authors: [{ name: "D. C. Denwigwe SAN and Associates" }],
+  creator: "D. C. Denwigwe SAN and Associates",
+  publisher: "D. C. Denwigwe SAN and Associates",
   openGraph: {
-    title: "D. C. DENWIGWE SAN AND ASSOCIATES | Legal Excellence in Nigeria",
-    description: "Professional Legal services by D. C. DENWIGWE SAN AND ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+    title: "D. C. Denwigwe SAN & Associates | Law Firm in Owerri, Port Harcourt, Lagos & Abuja",
+    description: "D. C. Denwigwe SAN and Associates is a premier Nigerian law firm led by Senior Advocate of Nigeria Donald C. Denwigwe, SAN, serving clients across Owerri, Port Harcourt, Lagos, Abuja, and nationwide.",
     url: SITE_URL,
-    siteName: 'D. C. DENWIGWE SAN AND ASSOCIATES',
+    siteName: 'D. C. Denwigwe SAN and Associates',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "D. C. DENWIGWE SAN AND ASSOCIATES | Legal Excellence in Nigeria",
-    description: "Professional Legal services by D. C. DENWIGWE SAN AND ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+    title: "D. C. Denwigwe SAN & Associates | Law Firm in Owerri, Port Harcourt, Lagos & Abuja",
+    description: "D. C. Denwigwe SAN and Associates is a premier Nigerian law firm led by Senior Advocate of Nigeria Donald C. Denwigwe, SAN, serving clients across Owerri, Port Harcourt, Lagos, Abuja, and nationwide.",
   },
   robots: {
     index: true,

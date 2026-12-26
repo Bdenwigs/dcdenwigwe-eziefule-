@@ -10,16 +10,16 @@ import {
 import { fetchYouTubeVideos } from "@/lib/youtube";
 
 export const metadata = {
-  title: "D. C. DENWIGWE SAN AND ASSOCIATES | Legal Excellence in Nigeria",
+  title: "D. C. Denwigwe SAN & Associates | Law Firm in Owerri, Port Harcourt, Lagos & Abuja",
   description:
-    "Professional Legal services by D. C. DENWIGWE SAN AND ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+    "D. C. Denwigwe SAN and Associates is a premier Nigerian law firm led by Senior Advocate of Nigeria Donald C. Denwigwe, SAN, serving clients across Owerri, Port Harcourt, Lagos, Abuja, and nationwide.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "D. C. DENWIGWE SAN AND ASSOCIATES | Legal Excellence in Nigeria",
+    title: "D. C. Denwigwe SAN & Associates | Law Firm in Owerri, Port Harcourt, Lagos & Abuja",
     description:
-      "Professional Legal services by D. C. DENWIGWE SAN AND ASSOCIATES. Expert advocacy in criminal defense, family law, corporate law, and more across Nigeria.",
+      "D. C. Denwigwe SAN and Associates is a premier Nigerian law firm led by Senior Advocate of Nigeria Donald C. Denwigwe, SAN, serving clients across Owerri, Port Harcourt, Lagos, Abuja, and nationwide.",
     url: "/",
     type: "website",
   },

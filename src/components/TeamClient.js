@@ -43,6 +43,7 @@ const LeadershipCard = ({ lawyer, title, delayClass = '' }) => (
                 src={urlFor(lawyer.photo).url()} 
                 alt={lawyer.name} 
                 fill 
+                sizes="(max-width: 768px) 100vw, 25vw"
                 className="object-cover"
                 priority
               />
@@ -185,7 +186,7 @@ export default function TeamClient({ initialLawyers }) {
                   <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all">
                     <div className="position-relative" style={{ height: '350px' }}>
                       {lawyer.photo ? (
-                        <Image src={urlFor(lawyer.photo).url()} alt={lawyer.name} fill className="object-cover" />
+                        <Image src={urlFor(lawyer.photo).url()} alt={lawyer.name} fill sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw" className="object-cover" />
                       ) : (
                         <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white">No Photo</div>
                       )}

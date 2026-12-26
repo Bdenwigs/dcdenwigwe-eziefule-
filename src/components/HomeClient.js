@@ -54,6 +54,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                   alt={`Background ${index + 1}`}
                   fill
                   priority={index === 0}
+                  sizes="100vw"
                   className="object-cover"
                   style={{ filter: 'brightness(0.3)' }}
                   quality={85}
@@ -249,7 +250,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                   <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all bg-white">
                     <div className="position-relative" style={{ height: '240px' }}>
                       {cs.image ? (
-                        <Image src={urlFor(cs.image).url()} alt={cs.title} fill className="object-cover" />
+                        <Image src={urlFor(cs.image).url()} alt={cs.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                       ) : (
                         <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white opacity-25">No Image</div>
                       )}
@@ -302,7 +303,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                     className="video-card rounded-4 overflow-hidden shadow-sm bg-light hover-lift"
                   >
                     <div className="video-thumbnail position-relative bg-dark" style={{ height: '220px' }}>
-                      <Image src={video.thumbnail} alt={video.title} fill className="object-cover" />
+                      <Image src={video.thumbnail} alt={video.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
                       <div className="position-absolute top-50 start-50 translate-middle">
                         <div className="play-btn rounded-circle d-flex align-items-center justify-content-center bg-white" style={{ width: '60px', height: '60px' }}>
                           <i className="fa-solid fa-play ms-1 fs-4 text-primary" style={{ color: '#996515 !important' }}></i>
@@ -346,7 +347,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                   <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all bg-light">
                     <div className="position-relative" style={{ height: '240px' }}>
                       {article.coverImage ? (
-                        <Image src={urlFor(article.coverImage).url()} alt={article.title} fill className="object-cover" />
+                        <Image src={urlFor(article.coverImage).url()} alt={article.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                       ) : (
                         <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white opacity-25">No Image</div>
                       )}
@@ -389,6 +390,7 @@ export default function HomeClient({ backgroundImages, messages, lawyers, videos
                         src={urlFor(lawyer.photo).url()} 
                         alt={lawyer.name} 
                         fill 
+                        sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw"
                         className="object-cover"
                       />
                     ) : (

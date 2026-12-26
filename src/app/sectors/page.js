@@ -2,16 +2,16 @@ import Link from 'next/link';
 import { sectors } from '@/data/sectors';
 
 export const metadata = {
-  title: "Sectors We Serve | D. C. Denwigwe SAN and Associates Nigeria",
+  title: "Legal Sectors & Practice Areas in Nigeria | D. C. Denwigwe SAN",
   description:
-    "Discover the industries and practice sectors served by D. C. Denwigwe SAN and Associates across corporate, banking, energy, litigation, and real estate law.",
+    "Explore the industries and legal sectors served by D. C. Denwigwe SAN and Associates across litigation, corporate law, banking, energy, and real estate in Owerri, Port Harcourt, Lagos, and Abuja.",
   alternates: {
     canonical: "/sectors",
   },
   openGraph: {
-    title: "Sectors We Serve | D. C. Denwigwe SAN and Associates Nigeria",
+    title: "Legal Sectors & Practice Areas in Nigeria | D. C. Denwigwe SAN",
     description:
-      "Discover the industries and practice sectors served by D. C. Denwigwe SAN and Associates across corporate, banking, energy, litigation, and real estate law.",
+      "Explore the industries and legal sectors served by D. C. Denwigwe SAN and Associates across litigation, corporate law, banking, energy, and real estate in Owerri, Port Harcourt, Lagos, and Abuja.",
     url: "/sectors",
     type: "website",
   },

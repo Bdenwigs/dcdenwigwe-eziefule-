@@ -1,9 +1,34 @@
+export const revalidate = 60;
+
+import { cache } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PortableText } from '@portabletext/react';
 import { sanityClient, urlFor } from '@/lib/sanity.client';
 import { teamMemberBySlugQuery } from '@/lib/sanity.queries';
+import { SITE_URL, buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/structuredData';
+
+export async function generateStaticParams() {
+  try {
+    const members = await sanityClient.fetch(
+      `*[_type == "teamMember" && defined(slug.current)]{ "slug": slug.current }`
+    );
+    return (members || []).filter((member) => member?.slug).map((member) => ({ slug: member.slug }));
+  } catch (error) {
+    console.error('Error generating static params for team:', error);
+    return [];
+  }
+}
+
+const getLawyerBySlug = cache(async (slug) => {
+  try {
+    return await sanityClient.fetch(teamMemberBySlugQuery, { slug });
+  } catch (error) {
+    console.error("Error fetching lawyer profile:", error);
+    return null;
+  }
+});
 
 const extractBioExcerpt = (blocks) => {
   if (!blocks || !Array.isArray(blocks)) return '';
@@ -19,12 +44,7 @@ const extractBioExcerpt = (blocks) => {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  let lawyer = null;
-  try {
-    lawyer = await sanityClient.fetch(teamMemberBySlugQuery, { slug });
-  } catch (error) {
-    console.error("Error fetching metadata for lawyer profile:", error);
-  }
+  const lawyer = await getLawyerBySlug(slug);
 
   if (!lawyer) {
     return { title: 'Team Member Not Found | D. C. Denwigwe SAN and Associates' };
@@ -62,19 +82,51 @@ export async function generateMetadata({ params }) {
 
 export default async function LawyerProfilePage({ params }) {
   const { slug } = await params;
-  let lawyer = null;
-  try {
-    lawyer = await sanityClient.fetch(teamMemberBySlugQuery, { slug });
-  } catch (error) {
-    console.error("Error fetching lawyer profile:", error);
-  }
+  const lawyer = await getLawyerBySlug(slug);
 
   if (!lawyer) {
     return notFound();
   }
 
+  const profileUrl = `${SITE_URL}/team/${slug}`;
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: lawyer.name,
+    ...(lawyer.position ? { jobTitle: lawyer.position } : {}),
+    url: profileUrl,
+    ...(lawyer.photo ? { image: urlFor(lawyer.photo).width(1200).height(630).url() } : {}),
+    ...(lawyer.email ? { email: lawyer.email } : {}),
+    ...(lawyer.linkedinUrl ? { sameAs: [lawyer.linkedinUrl] } : {}),
+    ...(Array.isArray(lawyer.practiceAreas) && lawyer.practiceAreas.length > 0
+      ? { knowsAbout: lawyer.practiceAreas }
+      : {}),
+    worksFor: {
+      '@type': 'LegalService',
+      name: 'D. C. Denwigwe SAN and Associates',
+      url: SITE_URL,
+    },
+  };
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Team', path: '/team' },
+    { name: lawyer.name, path: `/team/${slug}` },
+  ]);
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(personJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
       <header className="subpage-header team">
         <div className="container p-0">
           <Link href="/team" className="text-white opacity-75 text-decoration-none small mb-3 d-inline-block hover-primary hero-reveal">&larr; Back to Team</Link>
@@ -90,7 +142,7 @@ export default async function LawyerProfilePage({ params }) {
             <div className="card border-0 shadow-sm overflow-hidden mb-4">
               <div className="position-relative" style={{ height: '450px' }}>
                 {lawyer.photo ? (
-                  <Image src={urlFor(lawyer.photo).url()} alt={lawyer.name} fill className="object-cover" />
+                  <Image src={urlFor(lawyer.photo).url()} alt={lawyer.name} fill sizes="(max-width: 992px) 100vw, 33vw" priority className="object-cover" />
                 ) : (
                   <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white">No Photo</div>
                 )}

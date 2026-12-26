@@ -2,16 +2,28 @@ export const revalidate = 60;
 
 
 import { cache } from 'react';
-import { sanityClient } from '@/lib/sanity.client';
+import { sanityClient, urlFor } from '@/lib/sanity.client';
 import { practiceAreaBySlugQuery } from '@/lib/sanity.queries';
+import { AREA_SERVED_HUBS, buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/structuredData';
 import { PortableText } from '@portabletext/react';
-import { urlFor } from '@/lib/sanity.client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 const SITE_URL = 'https://www.dcdenwigwe.com';
 const OG_IMAGE = '/images/service.avif';
+
+export async function generateStaticParams() {
+  try {
+    const areas = await sanityClient.fetch(
+      `*[_type == "practiceArea" && defined(slug.current)]{ "slug": slug.current }`
+    );
+    return (areas || []).filter((area) => area?.slug).map((area) => ({ slug: area.slug }));
+  } catch (error) {
+    console.error('Error generating static params for services:', error);
+    return [];
+  }
+}
 
 const getPracticeAreaBySlug = cache(async (slug) => {
   try {
@@ -24,8 +36,17 @@ const getPracticeAreaBySlug = cache(async (slug) => {
 
 const extractDescriptionExcerpt = (blocks) => {
   if (!blocks || !Array.isArray(blocks)) return '';
-  const text = blocks
-    .filter((block) => block?._type === 'block' && Array.isArray(block.children))
+  const normalBlocks = blocks.filter(
+    (block) =>
+      block?._type === 'block' &&
+      (!block.style || block.style === 'normal') &&
+      Array.isArray(block.children)
+  );
+  const targetBlocks =
+    normalBlocks.length > 0
+      ? normalBlocks
+      : blocks.filter((block) => block?._type === 'block' && Array.isArray(block.children));
+  const text = targetBlocks
     .map((block) => block.children.map((child) => child.text || '').join(''))
     .join(' ')
     .replace(/\s+/g, ' ')
@@ -124,17 +145,14 @@ export default async function ServiceDetailPage({ params }) {
     url: pageUrl,
     description: serviceDescription,
     image: `${SITE_URL}${OG_IMAGE}`,
-    areaServed: {
-      '@type': 'Country',
-      name: 'Nigeria',
-    },
+    areaServed: AREA_SERVED_HUBS,
     provider: {
       '@type': 'LegalService',
       name: 'D. C. Denwigwe SAN and Associates',
       alternateName: 'Eziefule Chambers',
       url: SITE_URL,
       telephone: ['+234 702 666 3957', '+234 803 325 3970'],
-      email: 'contact@dcdenwigwe.com',
+      email: 'denwigweowerri@gmail.com',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'No. 34 Works Road (Beside Madonna Model Schools, via Bala Junction)',
@@ -177,19 +195,31 @@ export default async function ServiceDetailPage({ params }) {
         }
       : null;
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
+    { name: area.title, path: `/services/${slug}` },
+  ]);
+
   return (
     <main className="bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(legalServiceJsonLd).replace(/</g, '\\u003c'),
+          __html: serializeJsonLd(legalServiceJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
         }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+            __html: serializeJsonLd(faqJsonLd),
           }}
         />
       )}
@@ -306,7 +336,7 @@ export default async function ServiceDetailPage({ params }) {
                     <div className="card border-0 shadow-sm h-100 overflow-hidden hover-lift transition-all bg-light rounded-4">
                       <div className="position-relative" style={{ height: '400px' }}>
                         {member.photo ? (
-                          <Image src={urlFor(member.photo).url()} alt={member.name} fill className="object-cover" />
+                          <Image src={urlFor(member.photo).url()} alt={member.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover" />
                         ) : (
                           <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white opacity-25">
                             <i className="fa-solid fa-user-tie fs-1"></i>
@@ -351,7 +381,7 @@ export default async function ServiceDetailPage({ params }) {
                   <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all bg-white rounded-4">
                     <div className="position-relative" style={{ height: '240px' }}>
                       {cs.image ? (
-                        <Image src={urlFor(cs.image).url()} alt={cs.title} fill className="object-cover" />
+                        <Image src={urlFor(cs.image).url()} alt={cs.title} fill sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw" className="object-cover" />
                       ) : (
                         <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white opacity-25">No Image</div>
                       )}

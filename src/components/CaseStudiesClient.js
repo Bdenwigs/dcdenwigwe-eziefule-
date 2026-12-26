@@ -55,7 +55,7 @@ export default function CaseStudiesClient({ initialCaseStudies }) {
                 <div className="card h-100 border-0 shadow-sm overflow-hidden hover-lift transition-all">
                   <div className="position-relative" style={{ height: '300px' }}>
                     {cs.image ? (
-                      <Image src={urlFor(cs.image).url()} alt={cs.title} fill className="object-cover" />
+                      <Image src={urlFor(cs.image).url()} alt={cs.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                     ) : (
                       <div className="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white opacity-25">No Image</div>
                     )}

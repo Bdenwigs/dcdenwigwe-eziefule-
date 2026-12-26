@@ -5,16 +5,16 @@ import { sanityClient } from "@/lib/sanity.client";
 import { allArticlesQuery } from "@/lib/sanity.queries";
 
 export const metadata = {
-  title: "Articles & Legal Insights | D. C. Denwigwe SAN and Associates",
+  title: "Legal Articles & Insights | D. C. Denwigwe SAN & Associates",
   description:
-    "Read legal articles, commentary, and expert insights on Nigerian law, litigation, and corporate practice from D. C. Denwigwe SAN and Associates in Owerri.",
+    "Read legal articles, commentary, and expert insights on Nigerian law, election petitions, litigation, and corporate practice from D. C. Denwigwe SAN and Associates across Owerri, Port Harcourt, Lagos, and Abuja.",
   alternates: {
     canonical: "/articles",
   },
   openGraph: {
-    title: "Articles & Legal Insights | D. C. Denwigwe SAN and Associates",
+    title: "Legal Articles & Insights | D. C. Denwigwe SAN & Associates",
     description:
-      "Read legal articles, commentary, and expert insights on Nigerian law, litigation, and corporate practice from D. C. Denwigwe SAN and Associates in Owerri.",
+      "Read legal articles, commentary, and expert insights on Nigerian law, election petitions, litigation, and corporate practice from D. C. Denwigwe SAN and Associates across Owerri, Port Harcourt, Lagos, and Abuja.",
     url: "/articles",
     type: "website",
   },

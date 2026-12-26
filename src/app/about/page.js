@@ -3,16 +3,16 @@ import Link from 'next/link';
 import LocationMap from '@/components/LocationMap';
 
 export const metadata = {
-  title: "About D. C. Denwigwe SAN and Associates | Nigerian Law Firm",
+  title: "About D. C. Denwigwe SAN & Associates | Law Firm in Owerri, Port Harcourt, Lagos & Abuja",
   description:
-    "Learn about D. C. Denwigwe SAN and Associates, an Owerri-based Nigerian law firm committed to integrity, excellence, litigation, and trusted legal advocacy.",
+    "Learn about D. C. Denwigwe SAN and Associates, led by Principal Partner Donald C. Denwigwe, SAN, delivering trusted litigation, corporate, and advisory counsel from offices in Owerri, Port Harcourt, Lagos, and Abuja.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About D. C. Denwigwe SAN and Associates | Nigerian Law Firm",
+    title: "About D. C. Denwigwe SAN & Associates | Law Firm in Owerri, Port Harcourt, Lagos & Abuja",
     description:
-      "Learn about D. C. Denwigwe SAN and Associates, an Owerri-based Nigerian law firm committed to integrity, excellence, litigation, and trusted legal advocacy.",
+      "Learn about D. C. Denwigwe SAN and Associates, led by Principal Partner Donald C. Denwigwe, SAN, delivering trusted litigation, corporate, and advisory counsel from offices in Owerri, Port Harcourt, Lagos, and Abuja.",
     url: "/about",
     type: "website",
   },
