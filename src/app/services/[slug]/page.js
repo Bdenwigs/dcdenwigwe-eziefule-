@@ -16,9 +16,14 @@ const OG_IMAGE = '/images/service.avif';
 export async function generateStaticParams() {
   try {
     const areas = await sanityClient.fetch(
-      `*[_type == "practiceArea" && defined(slug.current)]{ "slug": slug.current }`
+      `*[_type == "practiceArea" && !(_id in path("drafts.**")) && defined(slug.current)]{ "slug": slug.current }`
     );
-    return (areas || []).filter((area) => area?.slug).map((area) => ({ slug: area.slug }));
+    const slugs = new Set(
+      (areas || [])
+        .map((area) => (area?.slug === 'due-dilligence' ? 'due-diligence' : area?.slug))
+        .filter(Boolean)
+    );
+    return Array.from(slugs).map((slug) => ({ slug }));
   } catch (error) {
     console.error('Error generating static params for services:', error);
     return [];
@@ -27,7 +32,9 @@ export async function generateStaticParams() {
 
 const getPracticeAreaBySlug = cache(async (slug) => {
   try {
-    return await sanityClient.fetch(practiceAreaBySlugQuery, { slug });
+    const area = await sanityClient.fetch(practiceAreaBySlugQuery, { slug });
+    if (area || slug !== 'due-diligence') return area;
+    return await sanityClient.fetch(practiceAreaBySlugQuery, { slug: 'due-dilligence' });
   } catch (error) {
     console.error("Error fetching service details:", error);
     return null;
@@ -61,16 +68,17 @@ export async function generateMetadata({ params }) {
 
   if (!area) return { title: 'Service Not Found | D. C. Denwigwe SAN and Associates' };
 
-  const title = area.seoTitle || `${area.title} | D. C. Denwigwe SAN and Associates`;
+  const areaTitle = area.title === 'Due Dilligence' ? 'Due Diligence' : area.title;
+  const title = area.seoTitle || `${areaTitle} | D. C. Denwigwe SAN and Associates`;
   const description =
     area.seoDescription ||
     extractDescriptionExcerpt(area.description) ||
-    `Professional legal services in ${area.title} by D. C. Denwigwe SAN and Associates across Nigeria.`;
+    `Professional legal services in ${areaTitle} by D. C. Denwigwe SAN and Associates across Nigeria.`;
 
   return {
     title,
     description,
-    keywords: area.seoKeywords || `legal services, ${area.title}, Nigeria, law firm`,
+    keywords: area.seoKeywords || `legal services, ${areaTitle}, Nigeria, law firm`,
     alternates: {
       canonical: `/services/${slug}`,
     },
@@ -84,7 +92,7 @@ export async function generateMetadata({ params }) {
           url: OG_IMAGE,
           width: 1200,
           height: 630,
-          alt: area.title,
+          alt: areaTitle,
         },
       ],
     },
@@ -131,17 +139,18 @@ export default async function ServiceDetailPage({ params }) {
     notFound();
   }
 
+  const areaTitle = area.title === 'Due Dilligence' ? 'Due Diligence' : area.title;
   const pageUrl = `${SITE_URL}/services/${slug}`;
   const serviceDescription =
     area.seoDescription ||
     extractDescriptionExcerpt(area.description) ||
-    `Professional legal services in ${area.title} by D. C. Denwigwe SAN and Associates across Nigeria.`;
+    `Professional legal services in ${areaTitle} by D. C. Denwigwe SAN and Associates across Nigeria.`;
 
   const legalServiceJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LegalService',
-    name: `${area.title} | D. C. Denwigwe SAN and Associates`,
-    serviceType: area.title,
+    name: `${areaTitle} | D. C. Denwigwe SAN and Associates`,
+    serviceType: areaTitle,
     url: pageUrl,
     description: serviceDescription,
     image: `${SITE_URL}${OG_IMAGE}`,
@@ -198,7 +207,7 @@ export default async function ServiceDetailPage({ params }) {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
-    { name: area.title, path: `/services/${slug}` },
+    { name: areaTitle, path: `/services/${slug}` },
   ]);
 
   return (
@@ -233,9 +242,9 @@ export default async function ServiceDetailPage({ params }) {
                   Specialized Legal Practice
                 </span>
               </div>
-              <h1 className="display-1 fw-bold mb-4 text-shadow hero-reveal hero-delay-1" style={{ fontFamily: 'Tahoma, sans-serif' }}>{area.title}</h1>
+              <h1 className="display-1 fw-bold mb-4 text-shadow hero-reveal hero-delay-1" style={{ fontFamily: 'Tahoma, sans-serif' }}>{areaTitle}</h1>
               <p className="lead fs-3 opacity-90 text-white pb-lg-3 hero-reveal hero-delay-2" style={{ maxWidth: '800px', lineHeight: '1.4' }}>
-                Delivering strategic excellence and authoritative representation in {area.title.toLowerCase()} across Nigeria.
+                Delivering strategic excellence and authoritative representation in {areaTitle.toLowerCase()} across Nigeria.
               </p>
             </div>
           </div>
@@ -249,13 +258,13 @@ export default async function ServiceDetailPage({ params }) {
             <div className="col-lg-7 reveal-left">
               <p className="text-golden fw-bold text-uppercase mb-4 tracking-widest">Deep-Dive Analysis</p>
               <h2 className="display-3 fw-bold mb-5">Professional Scope</h2>
-              <div className="service-prose">
+              <article className="service-prose">
                 {area.description ? (
                   <PortableText value={area.description} components={portableTextComponents} />
                 ) : (
-                  <p className="fs-4 text-muted">We are currently updating our detailed service portfolio for {area.title} to provide the most accurate insights into our latest legal methodologies.</p>
+                  <p className="fs-4 text-muted">We are currently updating our detailed service portfolio for {areaTitle} to provide the most accurate insights into our latest legal methodologies.</p>
                 )}
-              </div>
+              </article>
             </div>
             <div className="col-lg-5 sticky-lg-top" style={{ top: '120px' }}>
               <div className="bg-light p-4 p-xl-5 rounded-4 shadow-sm border-top border-5 border-golden reveal-right delay-1">

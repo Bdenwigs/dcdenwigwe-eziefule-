@@ -12,7 +12,7 @@ import { SITE_URL, buildBreadcrumbJsonLd, serializeJsonLd } from '@/lib/structur
 export async function generateStaticParams() {
   try {
     const members = await sanityClient.fetch(
-      `*[_type == "teamMember" && defined(slug.current)]{ "slug": slug.current }`
+      `*[_type == "teamMember" && !(_id in path("drafts.**")) && defined(slug.current)]{ "slug": slug.current }`
     );
     return (members || []).filter((member) => member?.slug).map((member) => ({ slug: member.slug }));
   } catch (error) {

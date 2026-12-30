@@ -20,7 +20,7 @@ const OG_IMAGE = '/images/articles.avif';
 export async function generateStaticParams() {
   try {
     const articles = await sanityClient.fetch(
-      `*[_type == "article" && defined(slug.current)]{ "slug": slug.current }`
+      `*[_type == "article" && !(_id in path("drafts.**")) && defined(slug.current)]{ "slug": slug.current }`
     );
     return (articles || []).filter((article) => article?.slug).map((article) => ({ slug: article.slug }));
   } catch (error) {

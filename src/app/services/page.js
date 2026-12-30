@@ -98,9 +98,12 @@ export default async function ServicesPage() {
 
           <div className="row g-4 g-xl-5 justify-content-center">
             {practiceAreas && practiceAreas.length > 0 ? (
-              practiceAreas.map((area, index) => (
+              practiceAreas.map((area, index) => {
+                const serviceSlug = area.slug === 'due-dilligence' ? 'due-diligence' : area.slug;
+                const serviceTitle = area.title === 'Due Dilligence' ? 'Due Diligence' : area.title;
+                return (
                 <div key={index} className={`col-xl-4 col-md-6 reveal-up ${['', 'delay-1', 'delay-2'][index % 3]}`.trim()}>
-                  <Link href={`/services/${area.slug}`} className="text-decoration-none group d-block h-100">
+                  <Link href={`/services/${serviceSlug}`} className="text-decoration-none group d-block h-100">
                     <div className="card h-100 shadow-sm border-0 bg-white overflow-hidden transition-all hover-lift-lg service-card-fancy">
                       <div className="card-body p-4 p-xl-5 position-relative">
                         <div className="service-icon-bg">
@@ -112,7 +115,7 @@ export default async function ServicesPage() {
                                <i className={`${area.icon || 'fa-solid fa-scale-balanced'} fs-3 text-golden`}></i>
                             </div>
                           </div>
-                          <h3 className="h3 mb-3 fw-bold text-dark transition-all group-hover-golden">{area.title}</h3>
+                          <h3 className="h3 mb-3 fw-bold text-dark transition-all group-hover-golden">{serviceTitle}</h3>
                           <p className="text-muted fs-5 mb-4 line-clamp-2">
                             {getFirstSentence(area.description)}
                           </p>
@@ -124,7 +127,8 @@ export default async function ServicesPage() {
                     </div>
                   </Link>
                 </div>
-              ))
+                );
+              })
             ) : (
               <div className="col-12 text-center py-5">
                 <p className="lead text-muted">Service listings are temporarily unavailable. Please contact us for assistance.</p>

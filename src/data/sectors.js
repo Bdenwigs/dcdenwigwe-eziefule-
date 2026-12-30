@@ -158,7 +158,7 @@ export const sectors = [
     relatedLinks: [
       { label: "Company Incorporation & Business Setup", href: "/services/company-incorporation-and-business-setup", type: "Service" },
       { label: "Corporate Governance", href: "/services/corporate-governance", type: "Service" },
-      { label: "Due Diligence", href: "/services/due-dilligence", type: "Service" }
+      { label: "Due Diligence", href: "/services/due-diligence", type: "Service" }
     ]
   },
   {
@@ -304,7 +304,7 @@ export const sectors = [
       }
     ],
     relatedLinks: [
-      { label: "Due Diligence", href: "/services/due-dilligence", type: "Service" },
+      { label: "Due Diligence", href: "/services/due-diligence", type: "Service" },
       { label: "Notary & Certification Services", href: "/services/notary-and-certification-services", type: "Service" },
       { label: "Litigation Practice", href: "/services/litigation", type: "Service" }
     ]
@@ -1637,7 +1637,7 @@ export const sectors = [
     ],
     relatedLinks: [
       { label: "Company Incorporation & Business Setup", href: "/services/company-incorporation-and-business-setup", type: "Service" },
-      { label: "Due Diligence", href: "/services/due-dilligence", type: "Service" },
+      { label: "Due Diligence", href: "/services/due-diligence", type: "Service" },
       { label: "Intellectual Property (IP) Services", href: "/services/intellectual-property-ip-services", type: "Service" }
     ]
   },
@@ -1860,7 +1860,7 @@ export const sectors = [
     relatedLinks: [
       { label: "Corporate Governance", href: "/services/corporate-governance", type: "Service" },
       { label: "Compliance & Regulatory Guidance", href: "/services/compliance-and-regulatory-guidance", type: "Service" },
-      { label: "Due Diligence", href: "/services/due-dilligence", type: "Service" }
+      { label: "Due Diligence", href: "/services/due-diligence", type: "Service" }
     ]
   }
 ];

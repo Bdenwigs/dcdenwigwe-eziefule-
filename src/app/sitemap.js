@@ -57,10 +57,14 @@ export default async function sitemap() {
   // Services / Practice Areas
   const serviceUrls = (services || [])
     .filter((service) => service?.slug?.current || service?.slug)
-    .map((service) => ({
-      url: `${baseUrl}/services/${service.slug?.current || service.slug}`,
-      lastModified: new Date(service._updatedAt || new Date()),
-    }));
+    .map((service) => {
+      const rawSlug = service.slug?.current || service.slug;
+      const canonicalSlug = rawSlug === 'due-dilligence' ? 'due-diligence' : rawSlug;
+      return {
+        url: `${baseUrl}/services/${canonicalSlug}`,
+        lastModified: new Date(service._updatedAt || new Date()),
+      };
+    });
 
   // Industry Sectors
   const sectorUrls = sectors.map((sector) => ({

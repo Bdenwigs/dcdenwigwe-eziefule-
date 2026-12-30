@@ -15,6 +15,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/services/due-dilligence',
+        destination: '/services/due-diligence',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

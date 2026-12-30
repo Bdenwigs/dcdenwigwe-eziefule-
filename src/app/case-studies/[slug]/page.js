@@ -21,7 +21,7 @@ const OG_IMAGE = '/images/case.jpg';
 export async function generateStaticParams() {
   try {
     const studies = await sanityClient.fetch(
-      `*[_type == "caseStudy" && defined(slug.current)]{ "slug": slug.current }`
+      `*[_type == "caseStudy" && !(_id in path("drafts.**")) && defined(slug.current)]{ "slug": slug.current }`
     );
     return (studies || []).filter((study) => study?.slug).map((study) => ({ slug: study.slug }));
   } catch (error) {

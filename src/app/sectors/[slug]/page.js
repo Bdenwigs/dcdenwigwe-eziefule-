@@ -188,7 +188,7 @@ export default async function SectorDetailPage({ params }) {
       <section className="py-5 py-lg-10 bg-white">
         <div className="container">
           <div className="row g-5 align-items-start">
-            <div className="col-lg-7 reveal-left">
+            <article className="col-lg-7 reveal-left">
               <p className="text-golden fw-bold text-uppercase mb-3 tracking-widest">
                 Nigerian Regulatory &amp; Legal Landscape
               </p>
@@ -201,7 +201,7 @@ export default async function SectorDetailPage({ params }) {
                   {paragraph}
                 </p>
               ))}
-            </div>
+            </article>
 
             <div className="col-lg-5 sticky-lg-top" style={{ top: '110px' }}>
               <div className="bg-light p-4 p-xl-5 rounded-4 shadow-sm border-top border-5 border-golden reveal-right delay-1">
