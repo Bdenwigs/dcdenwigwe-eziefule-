@@ -20,10 +20,10 @@ export const metadata = {
 
 export default function AboutPage() {
   const awards = [
-    { title: "Top 50 Nigerian Law Firms", year: "2024", icon: "fa-award" },
-    { title: "Excellence in Corporate Practice", year: "2023", icon: "fa-gavel" },
-    { title: "Most Reliable Litigation Firm", year: "2022", icon: "fa-shield-halved" },
-    { title: "Outstanding Dispute Resolution Award", year: "2021", icon: "fa-handshake" },
+    { title: "45+ Years of Active Legal Practice", year: "1979", icon: "fa-award" },
+    { title: "Senior Advocate of Nigeria (SAN)", year: "2008", icon: "fa-gavel" },
+    { title: "Attorney General of Imo State (A.G. EMERITUS)", year: "1997", icon: "fa-shield-halved" },
+    { title: "Chairman NBA IMO State", year: "1993, 2009", icon: "fa-handshake" },
   ];
 
   return (
